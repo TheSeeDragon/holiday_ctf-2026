@@ -24,12 +24,65 @@ cad7b33173bda166fa043a73555f0b1d631f12247651e2ede522edc036364c83  stage4_nest.ta
 34ab7ec3559e9933b07409c22845a5128f949d3733b50ffda43c45ead54c5d72  stage5_trace.tar.gz
 ```
 
-## Suggested challenge text for stage 4
+## Challenge text for stage 4
 
-> Log in to Scrooge & Marley's machine as the clerk, with the password you cracked:
-> `ssh past@<vm1> -p 2222` (password: `<set this>`), then at `login:` use `cratchit`.
-> The gateway's disk is mounted read-only at `/mnt/ludgate`. Each connection gets its own fresh machine, which is lost when you disconnect. Sessions end after 45 idle minutes.
-> If the SSH box is down, download `stage4_nest.tar.gz` instead.
+**SCROOGE & MARLEY**, CORNHILL, LONDON
+
+**TO:** B. Cratchit, Clerk
+**FROM:** E. Scrooge
+**DATE:** 2 January 1988
+**RE:** What the visitor left behind
+
+Cratchit,
+
+You have found how our visitor got in. Now find what he left behind. A man who takes that much trouble to get into a house does not plan to knock next time.
+
+You tell me you have pulled the disk out of ludgate, the TIDINGS network gateway, and mounted it on cornhill where he cannot touch it. Good. Search both machines. I want every way back in that he made for himself, and I want them found before he comes back to use one.
+
+Do not tell me he took nothing. Every visitor takes something.
+
+E.S.
+
+---
+
+## Step into the machine room
+
+Log in to cornhill yourself:
+
+    ssh past@<vm1> -p 2222
+    password: <password>
+
+The Ghost of Christmas Past boots the machine for you. After about ten seconds you reach cornhill's `login:` prompt. Log in as the clerk, `cratchit`, with the password you cracked in **The Password File**.
+
+The gateway's disk is mounted read-only at `/mnt/ludgate`.
+
+**About the machine room**
+
+- This is a real 4.3BSD system on an emulated VAX-11/780. You get the tools of 1986, such as `csh`, `find`, `grep`, `awk`, `od` and `strings`. Many modern options do not exist yet.
+- Each connection gets its own fresh machine. Anything you change disappears when you disconnect.
+- If Backspace leaves characters on the screen, type `stty crt`.
+- `logout` returns you to the `login:` prompt, as a real terminal would. To leave, press Enter, then `~`, then `.`.
+- An idle session closes after 45 minutes.
+
+---
+
+## What to find
+
+1. An account on ludgate that should not be there and has never been used.
+2. A program on ludgate that hands out root, hidden where nobody looks.
+3. A trap on cornhill that caught somebody's password, and the password it caught.
+
+**Flag format:** `Flag{<account>-<full path of the program>-<password>}`
+
+Example: `Flag{someone-/usr/bin/example-secret}`
+
+---
+
+## Can't reach the machine room?
+
+If you can't use SSH, download **stage4_nest.tar.gz** instead. It holds both machines' files, exported from the same disks, with their owners, permissions and dates kept. The machine room is the intended way in. The tarball is the same evidence without the period tools.
+
+SHA-256: `cad7b33173bda166fa043a73555f0b1d631f12247651e2ede522edc036364c83`
 
 ## Test checklist
 
