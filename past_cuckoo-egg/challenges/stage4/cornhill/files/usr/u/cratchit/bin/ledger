@@ -1,0 +1,6 @@
+#!/bin/sh
+# ledger: monthly machine time ledger for the clients
+cd /usr/u/cratchit/ledgers
+sa -m > sa.out
+awk -f bill.awk sa.out | sort > ledger.`date +%m`
+lpr ledger.`date +%m`

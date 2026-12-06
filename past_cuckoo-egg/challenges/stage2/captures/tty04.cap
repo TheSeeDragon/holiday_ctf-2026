@@ -1,0 +1,95 @@
+*** CORNHILL LINE MONITOR  TTY04  CAPTURE ON  18-DEC-87 16:43 ***
+
+4.3 BSD UNIX (cornhill) (tty04)
+
+login: granger
+Password:
+Last login: Thu Dec 17 16:48:00 1987 on tty04
+4.3 BSD UNIX #3: Mon Nov 16 10:12:44 GMT 1987
+
+Welcome to cornhill, SCROOGE & MARLEY.
+Report problems to cratchit.
+Office closed 25 Dec and 26 Dec. The machine stays up.
+
+% sort -t: +2 accounts.dat | tail -3
+BLYTH:0612:118.40
+COGGINS:0710:204.75
+DAWLISH:0711:91.10
+% ls -l
+sort -t: +2 accounts.dat | tail -3
+BLYTH:0612:118.40
+COGGINS:0710:204.75
+DAWLISH:0711:91.10
+% date
+Fri Dec 18 16:56:00 GMT 1987
+% awk -f rates.awk accounts.dat
+  INTEREST DUE      412.06
+  ACCOUNTS           38
+% awk -f rates.awk accounts.dat
+  INTEREST DUE      412.06
+  ACCOUNTS           38
+% logout
+*** CORNHILL LINE MONITOR  TTY04  CAPTURE OFF 18-DEC-87 17:09 ***
+*** CORNHILL LINE MONITOR  TTY04  CAPTURE ON  22-DEC-87 15:59 ***
+
+4.3 BSD UNIX (cornhill) (tty04)
+
+login: topper
+Password:
+Last login: Mon Dec 21 16:42:00 1987 on tty04
+4.3 BSD UNIX #3: Mon Nov 16 10:12:44 GMT 1987
+
+Welcome to cornhill, SCROOGE & MARLEY.
+Report problems to cratchit.
+Office closed 25 Dec and 26 Dec. The machine stays up.
+
+% ls -l
+who
+topper   tty04   Dec 22 15:59
+% sort -t: +2 accounts.dat | tail -3
+BLY÷‰ÖTH:0612:118.40
+COGGINS:0710:204.75
+DAWLISH:0711:91.10
+% ls -l
+who
+topper   tty04   Dec 22 15:59
+% cat run.sh
+#!/bin/sh
+awk -f rates.awk accounts.dat > dec.ledger
+% ls -l
+mail
+No mail.
+% maxil
+No mail.
+% ls
+accounts.dat	dec.ledger	letters	notes	rates.awk	run.sh
+% logout
+*** CORNHILL LINE MONITOR  TTY04  CAPTURE OFF 22-DEC-87 16:29 ***
+*** CORNHILL LINE MONITOR  TTY04  CAPTURE ON  29-DEC-87 14:31 ***
+
+4.3 BSD UNIX (cornhill) (tty04)
+
+login: dwilkins
+Password:
+Last login: Mon Dec 28 16:49:00 1987 on tty04
+4.3 BSD UNIX #3: Mon Nov 16 10:12:44 GMT 1987
+
+Welcome to cornhill, SCROOGE & MARLEY.
+Report problems to cratchit.
+Office closed 25 Dec and 26 Dec. The machine stays up.
+
+% awxk -f rates.awk accounts.dat
+  INTER¤çÓÓEST DUE      412.06
+  ACCOUNTS           38
+% date
+Tue Dec 29 14:39:00 GMT 1987
+% datxe
+Tue Dec 29 14:43:00 GMT 1987
+% awk -f rates.awk accounts.dat
+  INTEREST DUE      412.06
+  ACCOUNTS           38
+ò÷Üø«% cat runx.sh
+#!/bin/sh
+awk -f rates.awk accounts.dat > dec.ledger
+% logout
+*** CORNHILL LINE MONITOR  TTY04  CAPTURE OFF 29-DEC-87 14:48 ***

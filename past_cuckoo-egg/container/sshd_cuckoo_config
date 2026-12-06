@@ -1,0 +1,32 @@
+# /etc/ssh/sshd_cuckoo_config: a separate sshd for players on port 2222.
+# Start with: /usr/sbin/sshd -f /etc/ssh/sshd_cuckoo_config
+# The admin sshd on port 22 stays as it is.
+Port 2222
+PidFile /run/sshd_cuckoo.pid
+HostKey /etc/ssh/ssh_host_ed25519_key
+AllowUsers past
+PasswordAuthentication yes
+KbdInteractiveAuthentication no
+PubkeyAuthentication no
+PermitRootLogin no
+PermitEmptyPasswords no
+UsePAM yes
+
+ForceCommand sudo -n /usr/local/sbin/cuckoo-run
+AllowTcpForwarding no
+AllowAgentForwarding no
+AllowStreamLocalForwarding no
+GatewayPorts no
+PermitTunnel no
+X11Forwarding no
+PermitUserRC no
+PermitUserEnvironment no
+PermitTTY yes
+MaxSessions 1
+MaxStartups 30:50:100
+LoginGraceTime 30
+ClientAliveInterval 60
+ClientAliveCountMax 3
+Subsystem sftp /bin/false
+Banner none
+PrintMotd no

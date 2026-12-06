@@ -1,0 +1,3 @@
+#!/bin/sh
+# hourly line statistics
+date >> /usr/adm/padstat

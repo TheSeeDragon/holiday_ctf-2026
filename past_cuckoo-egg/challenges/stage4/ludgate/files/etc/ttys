@@ -1,0 +1,16 @@
+#
+# name  getty                   type            status          comments
+#
+console "/etc/getty Console-1200" unknown       on secure
+tty00   "/etc/getty std.9600"   vt100           on  secure
+tty01   "/etc/getty std.9600"   vt100           on  secure
+tty02   "/etc/getty std.9600"   vt100           on  secure
+tty03   "/etc/getty std.9600"   vt100           on  secure
+tty04   "/etc/getty std.9600"   vt100           on  secure
+tty05   "/etc/getty std.9600"   vt100           on  secure
+tty06   "/etc/getty std.9600"   vt100           on  secure
+tty07   "/etc/getty std.9600"   vt100           on  secure
+ttyp0   none                    network
+ttyp1   none                    network
+ttyp2   none                    network
+ttyp3   none                    network

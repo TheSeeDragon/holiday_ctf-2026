@@ -1,0 +1,25 @@
+#!/bin/sh
+# /usr/local/sbin/cuckoo-run: start one throwaway stage 4 box for this SSH
+# session. Root-owned, mode 755. The past user runs it through sudo with no
+# arguments (see sudoers.cuckoo). It ignores anything the player sends.
+set -eu
+MAX=${CUCKOO_MAX:-40}
+n=$(docker ps -q --filter label=cuckoo.box | wc -l)
+if [ "$n" -ge "$MAX" ]; then
+    echo "All of Mr Scrooge's terminals are in use. Please try again in a few minutes."
+    exit 1
+fi
+TTY=""
+[ -t 0 ] && TTY="-t"
+exec timeout --foreground 50m docker run --rm -i $TTY \
+    --label cuckoo.box \
+    --network none \
+    --read-only \
+    --tmpfs /run/box:rw,nosuid,nodev,noexec,size=256m,uid=10001,gid=10001,mode=0700 \
+    --memory 256m --memory-swap 256m \
+    --cpus 0.5 \
+    --pids-limit 32 \
+    --cap-drop ALL \
+    --security-opt no-new-privileges \
+    --user 10001:10001 \
+    cuckoo-box:latest

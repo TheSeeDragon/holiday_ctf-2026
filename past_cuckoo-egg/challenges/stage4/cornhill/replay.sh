@@ -1,0 +1,516 @@
+#!/bin/sh
+# replay for cornhill: generated, do not edit
+PATH=/etc:/bin:/usr/ucb:/usr/bin; export PATH
+date 8006061758.12 >/dev/null
+mkdir /usr/u
+/etc/chown 0 /usr/u
+chgrp 0 /usr/u
+chmod 755 /usr/u
+date 8006071758.12 >/dev/null
+mkdir /usr/u/jmarley
+/etc/chown 1002 /usr/u/jmarley
+chgrp 10 /usr/u/jmarley
+chmod 755 /usr/u/jmarley
+cp /usr/tmp/s/files/usr/u/jmarley/.cshrc /usr/u/jmarley/.cshrc
+/etc/chown 1002 /usr/u/jmarley/.cshrc
+chgrp 10 /usr/u/jmarley/.cshrc
+chmod 644 /usr/u/jmarley/.cshrc
+cp /usr/tmp/s/files/usr/u/jmarley/.login /usr/u/jmarley/.login
+/etc/chown 1002 /usr/u/jmarley/.login
+chgrp 10 /usr/u/jmarley/.login
+chmod 644 /usr/u/jmarley/.login
+cp /usr/tmp/s/files/usr/u/jmarley/.plan /usr/u/jmarley/.plan
+/etc/chown 1002 /usr/u/jmarley/.plan
+chgrp 10 /usr/u/jmarley/.plan
+chmod 644 /usr/u/jmarley/.plan
+mkdir /usr/u/jmarley/ledgers
+/etc/chown 1002 /usr/u/jmarley/ledgers
+chgrp 10 /usr/u/jmarley/ledgers
+chmod 755 /usr/u/jmarley/ledgers
+date 8711161030.00 >/dev/null
+sed -e 's/^hostname .*/hostname cornhill/' /etc/rc.local > /tmp/rc
+cp /tmp/rc /etc/rc.local; rm -f /tmp/rc
+cp /usr/tmp/s/files/usr/lib/crontab /usr/lib/crontab
+/etc/chown 0 /usr/lib/crontab
+chgrp 0 /usr/lib/crontab
+chmod 644 /usr/lib/crontab
+cp /usr/tmp/s/files/etc/ttys /etc/ttys
+/etc/chown 0 /etc/ttys
+chgrp 0 /etc/ttys
+chmod 644 /etc/ttys
+cd /dev; sh MAKEDEV ra1 >/dev/null 2>&1; cd /
+mknod /dev/tty08 c 1 8; chmod 622 /dev/tty08
+mknod /dev/tty09 c 1 9; chmod 622 /dev/tty09
+mknod /dev/tty10 c 1 10; chmod 622 /dev/tty10
+mknod /dev/tty11 c 1 11; chmod 622 /dev/tty11
+mkdir /mnt/ludgate
+(sed -n 1p /etc/rc.local; cat /usr/tmp/s/files/usr/tmp/rc.top; sed 1d /etc/rc.local) > /tmp/rc
+cp /tmp/rc /etc/rc.local; rm -f /tmp/rc
+cp /usr/tmp/s/files/etc/group /etc/group
+/etc/chown 0 /etc/group
+chgrp 0 /etc/group
+chmod 644 /etc/group
+cp /usr/tmp/s/files/etc/motd /etc/motd
+/etc/chown 0 /etc/motd
+chgrp 0 /etc/motd
+chmod 666 /etc/motd
+date 8711161050.00 >/dev/null
+mkdir /usr/u/cratchit
+/etc/chown 1003 /usr/u/cratchit
+chgrp 0 /usr/u/cratchit
+chmod 755 /usr/u/cratchit
+cp /usr/tmp/s/files/usr/u/cratchit/.cshrc /usr/u/cratchit/.cshrc
+/etc/chown 1003 /usr/u/cratchit/.cshrc
+chgrp 0 /usr/u/cratchit/.cshrc
+chmod 644 /usr/u/cratchit/.cshrc
+cp /usr/tmp/s/files/usr/u/cratchit/.login /usr/u/cratchit/.login
+/etc/chown 1003 /usr/u/cratchit/.login
+chgrp 0 /usr/u/cratchit/.login
+chmod 644 /usr/u/cratchit/.login
+date 8711161108.00 >/dev/null
+mkdir /usr/u/ashford
+/etc/chown 1011 /usr/u/ashford
+chgrp 10 /usr/u/ashford
+chmod 755 /usr/u/ashford
+cp /usr/tmp/s/files/usr/u/ashford/.cshrc /usr/u/ashford/.cshrc
+/etc/chown 1011 /usr/u/ashford/.cshrc
+chgrp 10 /usr/u/ashford/.cshrc
+chmod 644 /usr/u/ashford/.cshrc
+cp /usr/tmp/s/files/usr/u/ashford/.login /usr/u/ashford/.login
+/etc/chown 1011 /usr/u/ashford/.login
+chgrp 10 /usr/u/ashford/.login
+chmod 644 /usr/u/ashford/.login
+date 8711161614.00 >/dev/null
+mkdir /usr/u/marsh
+/etc/chown 1023 /usr/u/marsh
+chgrp 10 /usr/u/marsh
+chmod 755 /usr/u/marsh
+cp /usr/tmp/s/files/usr/u/marsh/.cshrc /usr/u/marsh/.cshrc
+/etc/chown 1023 /usr/u/marsh/.cshrc
+chgrp 10 /usr/u/marsh/.cshrc
+chmod 644 /usr/u/marsh/.cshrc
+cp /usr/tmp/s/files/usr/u/marsh/.login /usr/u/marsh/.login
+/etc/chown 1023 /usr/u/marsh/.login
+chgrp 10 /usr/u/marsh/.login
+chmod 644 /usr/u/marsh/.login
+date 8711161739.00 >/dev/null
+mkdir /usr/u/lowther
+/etc/chown 1022 /usr/u/lowther
+chgrp 10 /usr/u/lowther
+chmod 755 /usr/u/lowther
+cp /usr/tmp/s/files/usr/u/lowther/.cshrc /usr/u/lowther/.cshrc
+/etc/chown 1022 /usr/u/lowther/.cshrc
+chgrp 10 /usr/u/lowther/.cshrc
+chmod 644 /usr/u/lowther/.cshrc
+cp /usr/tmp/s/files/usr/u/lowther/.login /usr/u/lowther/.login
+/etc/chown 1022 /usr/u/lowther/.login
+chgrp 10 /usr/u/lowther/.login
+chmod 644 /usr/u/lowther/.login
+date 8711171400.00 >/dev/null
+mkdir /usr/u/finch
+/etc/chown 1016 /usr/u/finch
+chgrp 10 /usr/u/finch
+chmod 755 /usr/u/finch
+cp /usr/tmp/s/files/usr/u/finch/.cshrc /usr/u/finch/.cshrc
+/etc/chown 1016 /usr/u/finch/.cshrc
+chgrp 10 /usr/u/finch/.cshrc
+chmod 644 /usr/u/finch/.cshrc
+cp /usr/tmp/s/files/usr/u/finch/.login /usr/u/finch/.login
+/etc/chown 1016 /usr/u/finch/.login
+chgrp 10 /usr/u/finch/.login
+chmod 644 /usr/u/finch/.login
+date 8711181030.00 >/dev/null
+mkdir /usr/u/cratchit/bin
+/etc/chown 1003 /usr/u/cratchit/bin
+chgrp 0 /usr/u/cratchit/bin
+chmod 755 /usr/u/cratchit/bin
+mkdir /usr/u/cratchit/ledgers
+/etc/chown 1003 /usr/u/cratchit/ledgers
+chgrp 0 /usr/u/cratchit/ledgers
+chmod 755 /usr/u/cratchit/ledgers
+date 8711181130.00 >/dev/null
+cp /usr/tmp/s/files/usr/u/cratchit/bin/ledger /usr/u/cratchit/bin/ledger
+/etc/chown 1003 /usr/u/cratchit/bin/ledger
+chgrp 0 /usr/u/cratchit/bin/ledger
+chmod 755 /usr/u/cratchit/bin/ledger
+date 8711191151.00 >/dev/null
+mkdir /usr/u/dwilkins
+/etc/chown 1007 /usr/u/dwilkins
+chgrp 10 /usr/u/dwilkins
+chmod 755 /usr/u/dwilkins
+cp /usr/tmp/s/files/usr/u/dwilkins/.cshrc /usr/u/dwilkins/.cshrc
+/etc/chown 1007 /usr/u/dwilkins/.cshrc
+chgrp 10 /usr/u/dwilkins/.cshrc
+chmod 644 /usr/u/dwilkins/.cshrc
+cp /usr/tmp/s/files/usr/u/dwilkins/.login /usr/u/dwilkins/.login
+/etc/chown 1007 /usr/u/dwilkins/.login
+chgrp 10 /usr/u/dwilkins/.login
+chmod 644 /usr/u/dwilkins/.login
+date 8711201758.00 >/dev/null
+mkdir /usr/u/kemble
+/etc/chown 1021 /usr/u/kemble
+chgrp 10 /usr/u/kemble
+chmod 755 /usr/u/kemble
+cp /usr/tmp/s/files/usr/u/kemble/.cshrc /usr/u/kemble/.cshrc
+/etc/chown 1021 /usr/u/kemble/.cshrc
+chgrp 10 /usr/u/kemble/.cshrc
+chmod 644 /usr/u/kemble/.cshrc
+cp /usr/tmp/s/files/usr/u/kemble/.login /usr/u/kemble/.login
+/etc/chown 1021 /usr/u/kemble/.login
+chgrp 10 /usr/u/kemble/.login
+chmod 644 /usr/u/kemble/.login
+date 8711211630.00 >/dev/null
+mkdir /usr/u/belle
+/etc/chown 1008 /usr/u/belle
+chgrp 10 /usr/u/belle
+chmod 755 /usr/u/belle
+cp /usr/tmp/s/files/usr/u/belle/.cshrc /usr/u/belle/.cshrc
+/etc/chown 1008 /usr/u/belle/.cshrc
+chgrp 10 /usr/u/belle/.cshrc
+chmod 644 /usr/u/belle/.cshrc
+cp /usr/tmp/s/files/usr/u/belle/.login /usr/u/belle/.login
+/etc/chown 1008 /usr/u/belle/.login
+chgrp 10 /usr/u/belle/.login
+chmod 644 /usr/u/belle/.login
+date 8711221500.00 >/dev/null
+mkdir /usr/u/dawlish
+/etc/chown 1014 /usr/u/dawlish
+chgrp 10 /usr/u/dawlish
+chmod 755 /usr/u/dawlish
+cp /usr/tmp/s/files/usr/u/dawlish/.cshrc /usr/u/dawlish/.cshrc
+/etc/chown 1014 /usr/u/dawlish/.cshrc
+chgrp 10 /usr/u/dawlish/.cshrc
+chmod 644 /usr/u/dawlish/.cshrc
+cp /usr/tmp/s/files/usr/u/dawlish/.login /usr/u/dawlish/.login
+/etc/chown 1014 /usr/u/dawlish/.login
+chgrp 10 /usr/u/dawlish/.login
+chmod 644 /usr/u/dawlish/.login
+date 8711221936.00 >/dev/null
+mkdir /usr/u/fred
+/etc/chown 1004 /usr/u/fred
+chgrp 10 /usr/u/fred
+chmod 755 /usr/u/fred
+cp /usr/tmp/s/files/usr/u/fred/.cshrc /usr/u/fred/.cshrc
+/etc/chown 1004 /usr/u/fred/.cshrc
+chgrp 10 /usr/u/fred/.cshrc
+chmod 644 /usr/u/fred/.cshrc
+cp /usr/tmp/s/files/usr/u/fred/.login /usr/u/fred/.login
+/etc/chown 1004 /usr/u/fred/.login
+chgrp 10 /usr/u/fred/.login
+chmod 644 /usr/u/fred/.login
+date 8711241031.00 >/dev/null
+mkdir /usr/u/tulliver
+/etc/chown 1030 /usr/u/tulliver
+chgrp 10 /usr/u/tulliver
+chmod 755 /usr/u/tulliver
+cp /usr/tmp/s/files/usr/u/tulliver/.cshrc /usr/u/tulliver/.cshrc
+/etc/chown 1030 /usr/u/tulliver/.cshrc
+chgrp 10 /usr/u/tulliver/.cshrc
+chmod 644 /usr/u/tulliver/.cshrc
+cp /usr/tmp/s/files/usr/u/tulliver/.login /usr/u/tulliver/.login
+/etc/chown 1030 /usr/u/tulliver/.login
+chgrp 10 /usr/u/tulliver/.login
+chmod 644 /usr/u/tulliver/.login
+date 8711241652.00 >/dev/null
+mkdir /usr/u/blyth
+/etc/chown 1012 /usr/u/blyth
+chgrp 10 /usr/u/blyth
+chmod 755 /usr/u/blyth
+cp /usr/tmp/s/files/usr/u/blyth/.cshrc /usr/u/blyth/.cshrc
+/etc/chown 1012 /usr/u/blyth/.cshrc
+chgrp 10 /usr/u/blyth/.cshrc
+chmod 644 /usr/u/blyth/.cshrc
+cp /usr/tmp/s/files/usr/u/blyth/.login /usr/u/blyth/.login
+/etc/chown 1012 /usr/u/blyth/.login
+chgrp 10 /usr/u/blyth/.login
+chmod 644 /usr/u/blyth/.login
+date 8711251330.00 >/dev/null
+cp /usr/tmp/s/files/usr/u/cratchit/bin/whoson /usr/u/cratchit/bin/whoson
+/etc/chown 1003 /usr/u/cratchit/bin/whoson
+chgrp 0 /usr/u/cratchit/bin/whoson
+chmod 755 /usr/u/cratchit/bin/whoson
+date 8711251549.00 >/dev/null
+mkdir /usr/u/fan
+/etc/chown 1009 /usr/u/fan
+chgrp 10 /usr/u/fan
+chmod 755 /usr/u/fan
+cp /usr/tmp/s/files/usr/u/fan/.cshrc /usr/u/fan/.cshrc
+/etc/chown 1009 /usr/u/fan/.cshrc
+chgrp 10 /usr/u/fan/.cshrc
+chmod 644 /usr/u/fan/.cshrc
+cp /usr/tmp/s/files/usr/u/fan/.login /usr/u/fan/.login
+/etc/chown 1009 /usr/u/fan/.login
+chgrp 10 /usr/u/fan/.login
+chmod 644 /usr/u/fan/.login
+date 8711261136.00 >/dev/null
+mkdir /usr/u/jessop
+/etc/chown 1020 /usr/u/jessop
+chgrp 10 /usr/u/jessop
+chmod 755 /usr/u/jessop
+cp /usr/tmp/s/files/usr/u/jessop/.cshrc /usr/u/jessop/.cshrc
+/etc/chown 1020 /usr/u/jessop/.cshrc
+chgrp 10 /usr/u/jessop/.cshrc
+chmod 644 /usr/u/jessop/.cshrc
+cp /usr/tmp/s/files/usr/u/jessop/.login /usr/u/jessop/.login
+/etc/chown 1020 /usr/u/jessop/.login
+chgrp 10 /usr/u/jessop/.login
+chmod 644 /usr/u/jessop/.login
+date 8711261727.00 >/dev/null
+mkdir /usr/u/quill
+/etc/chown 1027 /usr/u/quill
+chgrp 10 /usr/u/quill
+chmod 755 /usr/u/quill
+cp /usr/tmp/s/files/usr/u/quill/.cshrc /usr/u/quill/.cshrc
+/etc/chown 1027 /usr/u/quill/.cshrc
+chgrp 10 /usr/u/quill/.cshrc
+chmod 644 /usr/u/quill/.cshrc
+cp /usr/tmp/s/files/usr/u/quill/.login /usr/u/quill/.login
+/etc/chown 1027 /usr/u/quill/.login
+chgrp 10 /usr/u/quill/.login
+chmod 644 /usr/u/quill/.login
+date 8711261918.00 >/dev/null
+mkdir /usr/u/topper
+/etc/chown 1005 /usr/u/topper
+chgrp 10 /usr/u/topper
+chmod 755 /usr/u/topper
+cp /usr/tmp/s/files/usr/u/topper/.cshrc /usr/u/topper/.cshrc
+/etc/chown 1005 /usr/u/topper/.cshrc
+chgrp 10 /usr/u/topper/.cshrc
+chmod 644 /usr/u/topper/.cshrc
+cp /usr/tmp/s/files/usr/u/topper/.login /usr/u/topper/.login
+/etc/chown 1005 /usr/u/topper/.login
+chgrp 10 /usr/u/topper/.login
+chmod 644 /usr/u/topper/.login
+date 8711271804.00 >/dev/null
+mkdir /usr/u/ingram
+/etc/chown 1019 /usr/u/ingram
+chgrp 10 /usr/u/ingram
+chmod 755 /usr/u/ingram
+cp /usr/tmp/s/files/usr/u/ingram/.cshrc /usr/u/ingram/.cshrc
+/etc/chown 1019 /usr/u/ingram/.cshrc
+chgrp 10 /usr/u/ingram/.cshrc
+chmod 644 /usr/u/ingram/.cshrc
+cp /usr/tmp/s/files/usr/u/ingram/.login /usr/u/ingram/.login
+/etc/chown 1019 /usr/u/ingram/.login
+chgrp 10 /usr/u/ingram/.login
+chmod 644 /usr/u/ingram/.login
+date 8711271951.00 >/dev/null
+mkdir /usr/u/rudge
+/etc/chown 1028 /usr/u/rudge
+chgrp 10 /usr/u/rudge
+chmod 755 /usr/u/rudge
+cp /usr/tmp/s/files/usr/u/rudge/.cshrc /usr/u/rudge/.cshrc
+/etc/chown 1028 /usr/u/rudge/.cshrc
+chgrp 10 /usr/u/rudge/.cshrc
+chmod 644 /usr/u/rudge/.cshrc
+cp /usr/tmp/s/files/usr/u/rudge/.login /usr/u/rudge/.login
+/etc/chown 1028 /usr/u/rudge/.login
+chgrp 10 /usr/u/rudge/.login
+chmod 644 /usr/u/rudge/.login
+date 8711281056.00 >/dev/null
+mkdir /usr/u/everett
+/etc/chown 1015 /usr/u/everett
+chgrp 10 /usr/u/everett
+chmod 755 /usr/u/everett
+cp /usr/tmp/s/files/usr/u/everett/.cshrc /usr/u/everett/.cshrc
+/etc/chown 1015 /usr/u/everett/.cshrc
+chgrp 10 /usr/u/everett/.cshrc
+chmod 644 /usr/u/everett/.cshrc
+cp /usr/tmp/s/files/usr/u/everett/.login /usr/u/everett/.login
+/etc/chown 1015 /usr/u/everett/.login
+chgrp 10 /usr/u/everett/.login
+chmod 644 /usr/u/everett/.login
+date 8711281841.00 >/dev/null
+mkdir /usr/u/osgood
+/etc/chown 1025 /usr/u/osgood
+chgrp 10 /usr/u/osgood
+chmod 755 /usr/u/osgood
+cp /usr/tmp/s/files/usr/u/osgood/.cshrc /usr/u/osgood/.cshrc
+/etc/chown 1025 /usr/u/osgood/.cshrc
+chgrp 10 /usr/u/osgood/.cshrc
+chmod 644 /usr/u/osgood/.cshrc
+cp /usr/tmp/s/files/usr/u/osgood/.login /usr/u/osgood/.login
+/etc/chown 1025 /usr/u/osgood/.login
+chgrp 10 /usr/u/osgood/.login
+chmod 644 /usr/u/osgood/.login
+date 8711281852.00 >/dev/null
+mkdir /usr/u/selby
+/etc/chown 1029 /usr/u/selby
+chgrp 10 /usr/u/selby
+chmod 755 /usr/u/selby
+cp /usr/tmp/s/files/usr/u/selby/.cshrc /usr/u/selby/.cshrc
+/etc/chown 1029 /usr/u/selby/.cshrc
+chgrp 10 /usr/u/selby/.cshrc
+chmod 644 /usr/u/selby/.cshrc
+cp /usr/tmp/s/files/usr/u/selby/.login /usr/u/selby/.login
+/etc/chown 1029 /usr/u/selby/.login
+chgrp 10 /usr/u/selby/.login
+chmod 644 /usr/u/selby/.login
+date 8711301327.00 >/dev/null
+mkdir /usr/u/pryor
+/etc/chown 1026 /usr/u/pryor
+chgrp 10 /usr/u/pryor
+chmod 755 /usr/u/pryor
+cp /usr/tmp/s/files/usr/u/pryor/.cshrc /usr/u/pryor/.cshrc
+/etc/chown 1026 /usr/u/pryor/.cshrc
+chgrp 10 /usr/u/pryor/.cshrc
+chmod 644 /usr/u/pryor/.cshrc
+cp /usr/tmp/s/files/usr/u/pryor/.login /usr/u/pryor/.login
+/etc/chown 1026 /usr/u/pryor/.login
+chgrp 10 /usr/u/pryor/.login
+chmod 644 /usr/u/pryor/.login
+date 8712021552.00 >/dev/null
+mkdir /usr/u/fezziwig
+/etc/chown 1006 /usr/u/fezziwig
+chgrp 10 /usr/u/fezziwig
+chmod 755 /usr/u/fezziwig
+cp /usr/tmp/s/files/usr/u/fezziwig/.cshrc /usr/u/fezziwig/.cshrc
+/etc/chown 1006 /usr/u/fezziwig/.cshrc
+chgrp 10 /usr/u/fezziwig/.cshrc
+chmod 644 /usr/u/fezziwig/.cshrc
+cp /usr/tmp/s/files/usr/u/fezziwig/.login /usr/u/fezziwig/.login
+/etc/chown 1006 /usr/u/fezziwig/.login
+chgrp 10 /usr/u/fezziwig/.login
+chmod 644 /usr/u/fezziwig/.login
+date 8712022020.00 >/dev/null
+mkdir /usr/u/caroline
+/etc/chown 1010 /usr/u/caroline
+chgrp 10 /usr/u/caroline
+chmod 755 /usr/u/caroline
+cp /usr/tmp/s/files/usr/u/caroline/.cshrc /usr/u/caroline/.cshrc
+/etc/chown 1010 /usr/u/caroline/.cshrc
+chgrp 10 /usr/u/caroline/.cshrc
+chmod 644 /usr/u/caroline/.cshrc
+cp /usr/tmp/s/files/usr/u/caroline/.login /usr/u/caroline/.login
+/etc/chown 1010 /usr/u/caroline/.login
+chgrp 10 /usr/u/caroline/.login
+chmod 644 /usr/u/caroline/.login
+date 8712031102.00 >/dev/null
+mkdir /usr/u/coggins
+/etc/chown 1013 /usr/u/coggins
+chgrp 10 /usr/u/coggins
+chmod 755 /usr/u/coggins
+cp /usr/tmp/s/files/usr/u/coggins/.cshrc /usr/u/coggins/.cshrc
+/etc/chown 1013 /usr/u/coggins/.cshrc
+chgrp 10 /usr/u/coggins/.cshrc
+chmod 644 /usr/u/coggins/.cshrc
+cp /usr/tmp/s/files/usr/u/coggins/.login /usr/u/coggins/.login
+/etc/chown 1013 /usr/u/coggins/.login
+chgrp 10 /usr/u/coggins/.login
+chmod 644 /usr/u/coggins/.login
+date 8712041441.00 >/dev/null
+mkdir /usr/u/granger
+/etc/chown 1017 /usr/u/granger
+chgrp 10 /usr/u/granger
+chmod 755 /usr/u/granger
+cp /usr/tmp/s/files/usr/u/granger/.cshrc /usr/u/granger/.cshrc
+/etc/chown 1017 /usr/u/granger/.cshrc
+chgrp 10 /usr/u/granger/.cshrc
+chmod 644 /usr/u/granger/.cshrc
+cp /usr/tmp/s/files/usr/u/granger/.login /usr/u/granger/.login
+/etc/chown 1017 /usr/u/granger/.login
+chgrp 10 /usr/u/granger/.login
+chmod 644 /usr/u/granger/.login
+date 8712041703.00 >/dev/null
+mkdir /usr/u/scrooge
+/etc/chown 1001 /usr/u/scrooge
+chgrp 10 /usr/u/scrooge
+chmod 755 /usr/u/scrooge
+cp /usr/tmp/s/files/usr/u/scrooge/.cshrc /usr/u/scrooge/.cshrc
+/etc/chown 1001 /usr/u/scrooge/.cshrc
+chgrp 10 /usr/u/scrooge/.cshrc
+chmod 644 /usr/u/scrooge/.cshrc
+cp /usr/tmp/s/files/usr/u/scrooge/.login /usr/u/scrooge/.login
+/etc/chown 1001 /usr/u/scrooge/.login
+chgrp 10 /usr/u/scrooge/.login
+chmod 644 /usr/u/scrooge/.login
+date 8712041844.00 >/dev/null
+mkdir /usr/u/nettles
+/etc/chown 1024 /usr/u/nettles
+chgrp 10 /usr/u/nettles
+chmod 755 /usr/u/nettles
+cp /usr/tmp/s/files/usr/u/nettles/.cshrc /usr/u/nettles/.cshrc
+/etc/chown 1024 /usr/u/nettles/.cshrc
+chgrp 10 /usr/u/nettles/.cshrc
+chmod 644 /usr/u/nettles/.cshrc
+cp /usr/tmp/s/files/usr/u/nettles/.login /usr/u/nettles/.login
+/etc/chown 1024 /usr/u/nettles/.login
+chgrp 10 /usr/u/nettles/.login
+chmod 644 /usr/u/nettles/.login
+date 8712051503.00 >/dev/null
+mkdir /usr/u/hollis
+/etc/chown 1018 /usr/u/hollis
+chgrp 10 /usr/u/hollis
+chmod 755 /usr/u/hollis
+cp /usr/tmp/s/files/usr/u/hollis/.cshrc /usr/u/hollis/.cshrc
+/etc/chown 1018 /usr/u/hollis/.cshrc
+chgrp 10 /usr/u/hollis/.cshrc
+chmod 644 /usr/u/hollis/.cshrc
+cp /usr/tmp/s/files/usr/u/hollis/.login /usr/u/hollis/.login
+/etc/chown 1018 /usr/u/hollis/.login
+chgrp 10 /usr/u/hollis/.login
+chmod 644 /usr/u/hollis/.login
+date 8712141138.24 >/dev/null
+cp /usr/tmp/s/files/usr/spool/mail/cratchit /usr/spool/mail/cratchit
+/etc/chown 1003 /usr/spool/mail/cratchit
+chgrp 0 /usr/spool/mail/cratchit
+chmod 600 /usr/spool/mail/cratchit
+date 8712211127.23 >/dev/null
+cp /usr/tmp/s/files/usr/spool/mail/fezziwig /usr/spool/mail/fezziwig
+/etc/chown 1006 /usr/spool/mail/fezziwig
+chgrp 0 /usr/spool/mail/fezziwig
+chmod 600 /usr/spool/mail/fezziwig
+date 8712231133.40 >/dev/null
+cp /usr/tmp/s/files/usr/spool/mail/topper /usr/spool/mail/topper
+/etc/chown 1005 /usr/spool/mail/topper
+chgrp 0 /usr/spool/mail/topper
+chmod 600 /usr/spool/mail/topper
+date 8712231149.53 >/dev/null
+cp /usr/tmp/s/files/usr/spool/mail/fred /usr/spool/mail/fred
+/etc/chown 1004 /usr/spool/mail/fred
+chgrp 0 /usr/spool/mail/fred
+chmod 600 /usr/spool/mail/fred
+date 8712241147.49 >/dev/null
+cp /usr/tmp/s/files/usr/spool/mail/scrooge /usr/spool/mail/scrooge
+/etc/chown 1001 /usr/spool/mail/scrooge
+chgrp 0 /usr/spool/mail/scrooge
+chmod 600 /usr/spool/mail/scrooge
+date 8712241647.03 >/dev/null
+cp /usr/tmp/s/files/usr/spool/mail/root /usr/spool/mail/root
+/etc/chown 0 /usr/spool/mail/root
+chgrp 0 /usr/spool/mail/root
+chmod 600 /usr/spool/mail/root
+date 8712242350.00 >/dev/null
+cp /usr/tmp/s/files/etc/passwd /etc/passwd
+/etc/chown 0 /etc/passwd
+chgrp 0 /etc/passwd
+chmod 644 /etc/passwd
+rm -f /etc/passwd.dir /etc/passwd.pag
+mkpasswd /etc/passwd
+cp /bin/sh /usr/lib/uucp/.x
+chmod 4755 /usr/lib/uucp/.x
+date 8712280015.40 >/dev/null
+cp /usr/tmp/s/files/usr/u/cratchit/bin/su.src /usr/u/cratchit/bin/su
+date 8712280016.21 >/dev/null
+chmod 755 /usr/u/cratchit/bin/su
+date 8712290914.22 >/dev/null
+cp /usr/tmp/s/files/usr/spool/uucppublic/.l /usr/spool/uucppublic/.l
+/etc/chown 1003 /usr/spool/uucppublic/.l
+chgrp 0 /usr/spool/uucppublic/.l
+chmod 644 /usr/spool/uucppublic/.l
+mv /usr/u/cratchit/bin/su /usr/u/cratchit/bin/.su
+date 8801020315.00 >/dev/null
+cp /dev/null /usr/adm/acct
+date 8801021741.00 >/dev/null
+cp /usr/tmp/s/files/usr/adm/wtmp /usr/adm/wtmp
+/etc/chown 0 /usr/adm/wtmp
+chgrp 0 /usr/adm/wtmp
+chmod 644 /usr/adm/wtmp
+cp /usr/tmp/s/files/usr/adm/lastlog /usr/adm/lastlog
+/etc/chown 0 /usr/adm/lastlog
+chgrp 0 /usr/adm/lastlog
+chmod 644 /usr/adm/lastlog
+date 8801021742.00 >/dev/null
+rm -rf /usr/tmp/s
+sync; sync
+echo REPLAY-DONE

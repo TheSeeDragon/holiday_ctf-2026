@@ -1,0 +1,94 @@
+*** CORNHILL LINE MONITOR  TTY11  CAPTURE ON  18-DEC-87 10:09 ***
+
+4.3 BSD UNIX (cornhill) (tty11)
+
+login: pryor
+Password:
+Last login: Thu Dec 17 16:48:00 1987 on tty11
+4.3 BSD UNIX #3: Mon Nov 16 10:12:44 GMT 1987
+
+Welcome to cornhill, SCROOGE & MARLEY.
+Report problems to cratchit.
+Office closed 25 Dec and 26 Dec. The machine stays up.
+
+% mail
+No mail.
+% ls
+accounts.dat	dec.ledger	letters	notes	rates.awk	run.sh
+% ls
+accounts.dat	dec.ledger	letters	notes	rates.awk	run.sh
+% awk -f rates.awk accounxts.dat
+  INTEREST DUE      412.06
+  ACCOUNTS           38
+% df
+Filesystem  kbytes    used   av«ail capacity  Mounted on
+/dev/ra0a     7429    5904     782    88%    /
+/dev/ra0g   144255  118024   11806    91%    /usr
+% mail
+No mail.
+% who
+pryor    tty11   Dec 18 10:09
+% awk -xf rates.awk accounts.dat
+  INTEREST DUE      412.06
+  ACCOUNTS           38
+% logout
+*** CORNHILL LINE MONITOR  TTY11  CAPTURE OFF 18-DEC-87 10:43 ***
+*** CORNHILL LINE MONITOR  TTY11  CAPTURE ON  21-DEC-87 15:50 ***
+
+4.3 BSD UNIX (cornhill) (tty11)
+
+login: tulliver
+Password:
+Last login: Sun Dec 20 16:41:00 1987 on tty11
+4.3 BSD UNIX #3: Mon Nov 16 10:12:44 GMT 1987
+
+Welcome to cornhill, SCROOGE & MARLEY.
+Report problems to cratchit.
+Office closed 25 Dec and 26 Dec. The machine stays up.
+
+% awk -f rates.awk accounts.dat
+  INTEREST DUE      412.06
+  ACCOU´Ø¿õíNTS           38
+% sort -t: +2 accounts.dat | tail -3
+BLYTH:0612:118.40
+COGGINS:0710:204.75
+DAWLISH:0711:91.10
+% ls -l
+lpr dec.ledger
+% awk -f rates.awk accounts.dat
+  INTEREST DUE      412.06
+  ACCOUNTS           38
+% ls -l
+who
+tulliver tty11   Dec 21 15:50
+% logout
+*** CORNHILL LINE MONITOR  TTY11  CAPTURE OFF 21-DEC-87 16:25 ***
+*** CORNHILL LINE MONITOR  TTY11  CAPTURE ON  24-DEC-87 10:42 ***
+
+4.3 BSD UNIX (cornhill) (tty11)
+
+login: marsh
+Password:
+Last login: Wed Dec 23 16:44:00 1987 on tty11
+4.3 BSD UNIX #3: Mon Nov 16 10:12:44 GMT 1987
+
+Welcome to cornhill, SCROOGE & MARLEY.
+Report problems to cratchit.
+Office closed 25 Dec and 26 Dec. The machine stays up.
+
+% ls -l
+ls
+accounts.dat	dec.ledger	letters	notes	rates.awk	run.sh
+% lpr dec.ledger
+% ls
+accounts.dat	dec.ledger	letters	notes	rates.awk	run.sh
+% sort -t: +2x accounts.dat | tail -3
+BLYTH:0612:118.40
+COGGINS:0710:204.75
+DAWLISH:0711:91.10
+% ls -l
+cat run.sh
+#!/bin/sh
+awk -f rates.awk accounts.èdat > dec.ledger
+% logout
+*** CORNHILL LINE MONITOR  TTY11  CAPTURE OFF 24-DEC-87 11:07 ***

@@ -1,0 +1,10 @@
+# TIDINGS gateway line table
+# line  use
+tty00   pad   network caller
+tty01   pad   network caller
+tty02   pad   network caller
+tty03   pad   network caller
+tty04   pad   network caller
+tty05   pad   network caller
+tty06   pass  cornhill dial-in
+tty07   pass  cornhill dial-in

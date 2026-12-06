@@ -1,0 +1,147 @@
+{
+  "seed": 1843,
+  "flag_prefix": "Flag",
+  "lab_name": "SCROOGE & MARLEY",
+  "host": "cornhill",
+  "year": 1987,
+  "month": 12,
+  "closed_days": [
+    25,
+    26
+  ],
+  "currency": "GBP",
+  "rate_per_cpu_hour": 360.0,
+  "unix_total": 3165.38,
+  "intruder": {
+    "new_account": "dilber",
+    "new_account_uid": 1225,
+    "new_account_gecos": "Charwoman",
+    "new_account_home": "/usr/spool/.d",
+    "unbilled_seconds": 12.4,
+    "stolen_account": "jmarley",
+    "stolen_last_login": "1980-12-24T17:58:12",
+    "tty": "tty07",
+    "planted_file": "/usr/lib/atrun",
+    "mail_mover": "postboy",
+    "decoy_target": "/usr/lib/crontab",
+    "backup_copy": "/tmp/.a",
+    "dropper": ".mx",
+    "hidden_shell": "/usr/lib/uucp/.x",
+    "capture_night": "1987-12-24T23:41"
+  },
+  "benign_ttys": [
+    "tty03",
+    "tty04",
+    "tty05",
+    "tty09",
+    "tty11"
+  ],
+  "timezone": "GMT",
+  "stage3": {
+    "target": "cratchit",
+    "wheel": [
+      "cratchit"
+    ],
+    "weak": {
+      "cratchit": "humbug",
+      "jmarley": "jacob",
+      "fezziwig": "fezziwig",
+      "fred": "merry",
+      "topper": "christmaspast"
+    },
+    "wordlist_extra": [
+      "scrooge",
+      "marley",
+      "tinytim",
+      "ebenezer",
+      "ghost",
+      "dickens",
+      "london",
+      "cornhill",
+      "partner",
+      "ledger",
+      "boxingday",
+      "turkey",
+      "goose",
+      "nephew",
+      "charity",
+      "workhouse",
+      "counting",
+      "shilling",
+      "spirits",
+      "yuletide",
+      "chestnut",
+      "holly",
+      "frost",
+      "carol",
+      "chains",
+      "ignorance",
+      "want",
+      "nicholas",
+      "wenceslas",
+      "password",
+      "secret",
+      "root",
+      "guest",
+      "welcome"
+    ],
+    "fixed": {
+      "root": "hT3vKm9x"
+    }
+  },
+  "stage4": {
+    "gateway": "ludgate",
+    "install_date": "1987-11-16T10:30",
+    "box_date": "1988-01-02T18:05",
+    "dormant": {
+      "login": "oldjoe",
+      "gecos": "Rag and bone",
+      "after": "uucp"
+    },
+    "hidden_tool": "/usr/lib/tmac/tmac.j",
+    "trojan": "/usr/u/cratchit/bin/su",
+    "trojan_moved": "/usr/u/cratchit/bin/.su",
+    "trojan_log": "/usr/spool/uucppublic/.l",
+    "trojan_planted": "1987-12-28T00:15:40",
+    "trojan_fired": "1987-12-29T09:14:22",
+    "gateway_visit": "1987-12-30T00:18:12",
+    "gateway_line": "tty03",
+    "accounting_off": "1987-12-30T00:21:05",
+    "disk_pulled": "1988-01-02T17:42"
+  },
+  "stage5": {
+    "window": [
+      "1987-12-14",
+      "1988-01-02"
+    ],
+    "ludgate_address": "1843 0101",
+    "intl_gateway_node": "9045",
+    "carrier": {
+      "name": "NORDGATE",
+      "place": "Copenhagen",
+      "utc_offset": 1
+    },
+    "foreign_net": "AURORA",
+    "origin": {
+      "city": "Rovaniemi",
+      "utc_offset": 2,
+      "area": "960",
+      "number": "31842",
+      "subscriber": "Korvatunturi Radio Club",
+      "street": "Koskikatu 9"
+    },
+    "pads": [
+      {
+        "name": "RVN-2",
+        "dialin": "960 21000",
+        "town": "Rovaniemi"
+      },
+      {
+        "name": "OUL-1",
+        "dialin": "981 14400",
+        "town": "Oulu"
+      }
+    ],
+    "exchange_skew_seconds": 190
+  }
+}

@@ -1,0 +1,79 @@
+*** CORNHILL LINE MONITOR  TTY09  CAPTURE ON  21-DEC-87 16:11 ***
+
+4.3 BSD UNIX (cornhill) (tty09)
+
+login: caroline
+Password:
+Last login: Sun Dec 20 16:41:00 1987 on tty09
+4.3 BSD UNIX #3: Mon Nov 16 10:12:44 GMT 1987
+
+Welcome to cornhill, SCROOGE & MARLEY.
+Report problems to cratchit.
+Office closed 25 Dec and 26 Dec. The machine stays up.
+
+% caxt run.sh
+#!/bin/sh
+awk -f rates.awk accounts.dat > dec.ledger
+% ls
+accounts.dat	dec.ledger	letters	notes	rates.awk	run.sh
+% sort -t: +2 accounts.dat | tail -3
+BLYTH:0612:118.40
+COGGINS:0710:204.75
+DAWLISH:0711:91.10
+% mail
+No mail.
+% logout
+*** CORNHILL LINE MONITOR  TTY09  CAPTURE OFF 21-DEC-87 16:32 ***
+*** CORNHILL LINE MONITOR  TTY09  CAPTURE ON  23-DEC-87 16:54 ***
+
+4.3 BSD UNIX (cornhill) (tty09)
+
+login: marsh
+Password:
+Last login: Tue Dec 22 16:43:00 1987 on tty09
+4.3 BSD UNIX #3: Mon Nov 16 10:12:44 GMT 1987
+
+Welcome to cornhill, SCROOGE & MARLEY.
+Report problems to cratchit.
+Office closed 25 Dec and 26 Dec. The machine stays up.
+
+% ls
+accounts.dat	dec.ledger	letters	notes	rat¹es.awk	run.sh
+% awk -f rates.awk accounts.dat
+  INTERµ†ƒÃEST DUE      412.06
+  ACCOUNTS       å‘ŸÒ    38
+% lpr dexc.ledger
+% date
+Wed Dec 23 17:12:00 GMT 1987
+% logout
+*** CORNHILL LINE MONITOR  TTY09  CAPTURE OFF 23-DEC-87 17:13 ***
+*** CORNHILL LINE MONITOR  TTY09  CAPTURE ON  29-DEC-87 16:20 ***
+
+4.3 BSD UNIX (cornhill) (tty09)
+
+login: fan
+Password:
+Last login: Mon Dec 28 16:49:00 1987 on tty09
+4.3 BSD UNIX #3: Mon Nov 16 10:12:44 GMT 1987
+
+Welcome to cornhill, SCROOGE & MARLEY.
+Report problems to cratchit.
+Office closed 25 Dec and 26 Dec. The machine stays up.
+
+% ls -l
+ls
+accounts.dat	dec.ledger	letters	notes	rates.awk	run.sh
+% sort -t: +2 accounts.dat | tail -3
+BLYTH:0612:118.40
+COGGINS:0710:204.75
+DAWLISH:0711:91.10
+% awk -f rates.awk accounts.dat
+  INTEREST DUE      412.06
+  ACCOUNTS           38
+% ls -l
+df
+Filesystem  kbytes    used   avail capacity  Mounted on
+/dev/ra0Œïa     7Ô²¼í429    5904     782    88%    /
+/dev/ra0g   144ð˜«œ255®°Œ  118024   11806    91%    /usr
+% logout
+*** CORNHILL LINE MONITOR  TTY09  CAPTURE OFF 29-DEC-87 16:46 ***

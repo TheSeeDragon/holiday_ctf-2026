@@ -1,0 +1,34 @@
+SUBSCRIBER DIRECTORY EXTRACT
+NUMBERS THAT CALLED THE PADS IN THE PERIOD
+
+960 11445    Kallio, E.                   Rovakatu 29        Rovaniemi
+960 17413    Virtanen, K.                 Pohjolankatu 36    Rovaniemi
+960 29923    Rantanen, P.                 Sairaalakatu 42    Rovaniemi
+960 31842    Korvatunturi Radio Club      Koskikatu 9        Rovaniemi
+960 43877    Hamalainen, J.               Sairaalakatu 28    Rovaniemi
+960 46546    Oulu University Computing    Koskikatu 36       Rovaniemi
+960 57059    Niemi, J.                    Sairaalakatu 57    Rovaniemi
+960 62603    Lehto, M.                    Sairaalakatu 14    Rovaniemi
+960 73015    Koivisto, S.                 Isokatu 23         Rovaniemi
+960 86063    Oulu University Computing    Valtakatu 12       Rovaniemi
+960 92554    Virtanen, T.                 Rovakatu 11        Rovaniemi
+9692 40925   Vaara, P.                    Sairaalakatu 30    Kemijarvi
+9692 76139   Arctic Freight               Isokatu 49         Kemijarvi
+9692 78957   Pohjola Insurance            Sairaalakatu 19    Kemijarvi
+9692 94742   Kemi Pulp Lab                Pohjolankatu 35    Kemijarvi
+9693 32733   Pohjola Insurance            Pohjolankatu 58    Sodankyla
+9693 58110   Lappi Timber Oy              Torikatu 44        Sodankyla
+9693 61436   Reindeer Herders Assn        Koskikatu 59       Sodankyla
+9693 97595   Ojala, L.                    Valtakatu 10       Sodankyla
+9695 12560   Peltonen, L.                 Koskikatu 40       Tornio
+9695 13898   Turunen, K.                  Pohjolankatu 58    Tornio
+9695 23175   Karjalainen, T.              Hallituskatu 36    Tornio
+9695 33480   Oulu University Computing    Koskikatu 21       Tornio
+9698 21719   Ylitalo, P.                  Torikatu 56        Kemi
+9698 37974   Reindeer Herders Assn        Pohjolankatu 1     Kemi
+9698 65774   Mattila, S.                  Isokatu 7          Kemi
+9698 83049   Lapland Polytechnic          Sairaalakatu 49    Kemi
+981 11347    Mattila, E.                  Valtakatu 18       Oulu
+981 13094    Lappalainen, L.              Rovakatu 43        Oulu
+981 34894    Aho, R.                      Torikatu 10        Oulu
+981 45889    Oulu University Computing    Torikatu 8         Oulu

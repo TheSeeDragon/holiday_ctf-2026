@@ -1,0 +1,24 @@
+--- VAX/vax_cpu1.c.orig	2026-12-04 23:27:56.572919325 +0000
++++ VAX/vax_cpu1.c	2026-12-04 23:27:56.588268237 +0000
+@@ -1513,6 +1513,21 @@
+ 
+     case MT_IPL:                                        /* IPL */
+         PSL = (PSL & ~PSL_IPL) | ((val & PSL_M_IPL) << PSL_V_IPL);
++        /* 4.3BSD idle loop: "mtpr $0,$IPL; tstl _whichqs; bneq; brb".
++           The same kernel MTPR #0,IPL again within a few instructions
++           means the loop is spinning, so sleep until the next tick. */
++        {
++        static int32 idle_pc = -1;
++        static double idle_t = 0;
++        extern t_bool sim_idle_enab;
++        double now = sim_gtime ();
++        if (sim_idle_enab && (val == 0) && ((PSL & PSL_CUR) == 0)) {
++            if ((fault_PC == idle_pc) && ((now - idle_t) < 16.0))
++                sim_idle (TMR_CLK, FALSE);
++            idle_pc = fault_PC;
++            idle_t = sim_gtime ();
++            }
++        }
+         break;
+ 
+     case MT_ASTLVL:                                     /* ASTLVL */

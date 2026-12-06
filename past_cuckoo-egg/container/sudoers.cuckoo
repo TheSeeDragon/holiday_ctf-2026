@@ -1,0 +1,4 @@
+# /etc/sudoers.d/cuckoo  (mode 0440, check with visudo -cf)
+# The empty "" means no arguments are allowed.
+Defaults:past !requiretty, env_reset
+past ALL=(root) NOPASSWD: /usr/local/sbin/cuckoo-run ""

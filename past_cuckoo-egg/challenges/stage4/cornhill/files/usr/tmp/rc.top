@@ -1,0 +1,3 @@
+date 8801021805 >/dev/null
+mount -r /dev/ra1a /mnt/ludgate >/dev/null 2>&1
+mount -r /dev/ra1h /mnt/ludgate/usr >/dev/null 2>&1

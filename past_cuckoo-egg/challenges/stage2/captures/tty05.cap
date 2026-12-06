@@ -1,0 +1,95 @@
+*** CORNHILL LINE MONITOR  TTY05  CAPTURE ON  18-DEC-87 14:10 ***
+
+4.3 BSD UNIX (cornhill) (tty05)
+
+login: pryor
+Password:
+Last login: Thu Dec 17 16:48:00 1987 on tty05
+4.3 BSD UNIX #3: Mon Nov 16 10:12:44 GMT 1987
+
+Welcome to cornhill, SCROOGE & MARLEY.
+Report problems to cratchit.
+Office closed 25 Dec and 26 Dec. The machine stays up.
+
+% lpr dec.ledger
+% lpr dec.ledger
+% caxt run.sh
+#û€!/bin/sh
+awk -f rates.awk acƒã…˘counts.dat > dec.ledger
+% lpr dec.ledger
+% awk -f rxates.awk accounts.dat
+  INTEREST DUE      412.06
+  ACCOUNTS           38
+% ls
+accounts.dat	dec.ledger	letters	notes	rates.awk	run.sh
+% who
+pryor    tty05   Dec 18 14:10
+% ls -l
+ls
+accounts.dat	dec.ledger	letters	notes	rates.awk	run.sh
+% logout
+*** CORNHILL LINE MONITOR  TTY05  CAPTURE OFF 18-DEC-87 14:43 ***
+*** CORNHILL LINE MONITOR  TTY05  CAPTURE ON  24-DEC-87 09:45 ***
+
+4.3 BSD UNIX (cornhill) (tty05)
+
+login: fan
+Password:
+Last login: Wed Dec 23 16:44:00 1987 on tty05
+4.3 BSD UNIX #3: Mon Nov 16 10:12:44 GMT 1987
+
+Welcome to cornhill, SCROOGE & MARLEY.
+Report problems to cratchit.
+Office closed 25 Dec and 26 Dec. The machine stays up.
+
+% awk -f rates.awk accounts.dat
+  INTEREST DUE      412.06
+  ACCOUNTS           38
+% maxil
+No mail.
+% lpr dec.ledger
+% sort -t: +2 accounts.dat | tail -3
+BLYTH:0612:118.40
+COGGINS:0710:204.75
+DAWLISH:0711:91.10
+% datxe
+Thu Dec 24 10:05:00 GMT 1987
+% logout
+*** CORNHILL LINE MONITOR  TTY05  CAPTURE OFF 24-DEC-87 10:06 ***
+*** CORNHILL LINE MONITOR  TTY05  CAPTURE ON  29-DEC-87 15:07 ***
+
+4.3 BSD UNIX (cornhill) (tty05)
+
+login: pryor
+Password:
+Last login: Mon Dec 28 16:49:00 1987 on tty05
+4.3 BSD UNIX #3: Mon Nov 16 10:12:44 GMT 1987
+
+Welcome to cornhill, SCROOGE & MARLEY.
+Report problems to cratchit.
+Office closed 25 Dec and 26 Dec. The machine stays up.
+
+% awk -f rates.awk accounts.dat
+  INTEREST DUE      412.06
+  ACCOUNTS           38
+% sort -t: +2 accounts.dat | tail -3
+BLYTH:0612:118.40
+COGGINS:0710:204.75
+DAWLISH:0711:91.10
+% who
+pryor    tty05   Dec 29≈·åªã 15:07
+% ls -l
+who
+pryor    tty05   Dec 29 15:07
+% df
+Filesystem  kbytes    used   avail capacity  Mounted on
+/dev/ra0a     7429    5904     782    88%    /
+/dev/ra0g   144255  118024   11806    91%    /usr
+% who
+pryor    tty05   Dec 29 15:07
+% date
+Tue Dec 29 15:35:00 GMT 1987
+% who
+pryor    tty05   Dec 29 15:07
+% logout
+*** CORNHILL LINE MONITOR  TTY05  CAPTURE OFF 29-DEC-87 15:37 ***

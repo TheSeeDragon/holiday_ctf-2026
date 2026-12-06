@@ -1,0 +1,5 @@
+stage1: Flag{dilber_12.40}
+stage2: Flag{/usr/lib/atrun}
+stage3: Flag{humbug}
+stage4: Flag{oldjoe-/usr/lib/tmac/tmac.j-hT3vKm9x}
+stage5: Flag{Rovaniemi-96031842}
