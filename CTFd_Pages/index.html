@@ -4,7 +4,7 @@
   .hctf-hero, .hctf-hero .btn {
     font-family: 'JetBrainsMono Nerd Font Mono', 'JetBrainsMono NFM', 'JetBrainsMono Nerd Font', 'JetBrains Mono', ui-monospace, monospace;
   }
-  /* Height of the CTFd navbar. Change this if your theme's navbar is taller. */
+  /* Fallback navbar height. The script measures the real offset and overrides this. */
   :root { --hctf-nav: 56px; }
 
   body { overflow-x: hidden; margin: 0; }
@@ -20,7 +20,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 4rem 1.5rem 12rem;
+    padding: 3rem 1.5rem 8rem;
     text-align: center;
     background: linear-gradient(180deg, #07162a 0%, #0f2a48 55%, #1c3f63 100%);
   }
@@ -50,7 +50,7 @@
     left: 0;
     bottom: 0;
     width: 100%;
-    height: 220px;
+    height: 120px;
     z-index: 1;
   }
 
@@ -79,7 +79,7 @@
 
 <div class="hctf-hero">
   <div class="hctf-moon" aria-hidden="true"></div>
-  <svg class="hctf-trees" viewBox="0 0 1200 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+  <svg class="hctf-trees" aria-hidden="true"></svg>
   <canvas class="hctf-snow" aria-hidden="true"></canvas>
 
   <div class="hctf-content">
@@ -93,10 +93,18 @@
 (function () {
   var hero = document.querySelector('.hctf-hero');
   if (!hero) return;
-
-  /* Tree line: two layers of pine silhouettes on a snowbank */
   var svg = hero.querySelector('.hctf-trees');
+  var canvas = hero.querySelector('canvas.hctf-snow');
   var NS = 'http://www.w3.org/2000/svg';
+  var animate = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  /* Fill the viewport below whatever sits above the panel (navbar, alerts) */
+  function fitHeight() {
+    var top = hero.getBoundingClientRect().top + window.scrollY;
+    hero.style.minHeight = Math.max(360, window.innerHeight - top) + 'px';
+  }
+
+  /* Tree line drawn in real pixels, so it never stretches or gets cropped */
   function pine(x, base, height, color) {
     var w = height * 0.45, path = '';
     for (var t = 0; t < 3; t++) {
@@ -105,24 +113,36 @@
       var half = w * (0.55 + t * 0.22);
       path += 'M' + x + ' ' + top + ' L' + (x - half) + ' ' + bot + ' L' + (x + half) + ' ' + bot + ' Z ';
     }
-    path += 'M' + (x - 4) + ' ' + (base - height * 0.16) + ' h8 v' + (height * 0.16) + ' h-8 Z';
+    var tw = Math.max(2, height * 0.05);
+    path += 'M' + (x - tw) + ' ' + (base - height * 0.16) + ' h' + (2 * tw) + ' v' + (height * 0.16) + ' h' + (-2 * tw) + ' Z';
     var p = document.createElementNS(NS, 'path');
     p.setAttribute('d', path);
     p.setAttribute('fill', color);
     svg.appendChild(p);
   }
-  var back = [40, 150, 260, 390, 520, 640, 770, 890, 1010, 1130];
-  var front = [90, 210, 330, 700, 830, 960, 1090];
-  back.forEach(function (x, i) { pine(x, 200, 110 + (i % 3) * 18, '#0d2238'); });
-  front.forEach(function (x, i) { pine(x, 210, 130 + (i % 2) * 25, '#081626'); });
-  var bank = document.createElementNS(NS, 'path');
-  bank.setAttribute('d', 'M0 200 Q300 175 600 195 T1200 190 V220 H0 Z');
-  bank.setAttribute('fill', '#e9f1f8');
-  svg.appendChild(bank);
+
+  function drawTrees() {
+    var W = hero.clientWidth;
+    var H = Math.round(Math.min(120, Math.max(70, window.innerHeight * 0.13)));
+    var seed = 7;
+    function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    svg.style.height = H + 'px';
+
+    var x;
+    for (x = 10; x < W + 40; x += 45 + rnd() * 35) pine(x, H - 12, H * (0.45 + rnd() * 0.2), '#0d2238');
+    for (x = 35; x < W + 40; x += 70 + rnd() * 55) pine(x, H - 6, H * (0.6 + rnd() * 0.25), '#081626');
+
+    var bank = document.createElementNS(NS, 'path');
+    bank.setAttribute('d', 'M0 ' + (H - 12) + ' Q' + W * 0.25 + ' ' + (H - 22) + ' ' + W * 0.5 + ' ' + (H - 13) +
+      ' T' + W + ' ' + (H - 15) + ' V' + H + ' H0 Z');
+    bank.setAttribute('fill', '#e9f1f8');
+    svg.appendChild(bank);
+  }
 
   /* Snowfall */
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var canvas = hero.querySelector('canvas.hctf-snow');
   var ctx = canvas.getContext('2d');
   var flakes = [];
   var w, h;
@@ -130,14 +150,14 @@
   function newFlake(anywhere) {
     return {
       x: Math.random() * w,
-      y: anywhere ? Math.random() * h : -4,
-      r: Math.random() * 1.8 + 0.6,
-      vy: Math.random() * 0.5 + 0.3,
+      y: anywhere ? Math.random() * h : -3,
+      r: Math.random() * 1.0 + 0.4,
+      vy: Math.random() * 0.4 + 0.25,
       phase: Math.random() * Math.PI * 2
     };
   }
 
-  function resize() {
+  function sizeSnow() {
     var dpr = window.devicePixelRatio || 1;
     w = hero.clientWidth;
     h = hero.clientHeight;
@@ -156,8 +176,8 @@
       var f = flakes[i];
       f.phase += 0.01;
       f.y += f.vy;
-      f.x += Math.sin(f.phase) * 0.3;
-      if (f.y > h + 4) flakes[i] = f = newFlake(false);
+      f.x += Math.sin(f.phase) * 0.25;
+      if (f.y > h + 3) flakes[i] = f = newFlake(false);
       ctx.beginPath();
       ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
       ctx.fill();
@@ -165,8 +185,14 @@
     requestAnimationFrame(tick);
   }
 
-  window.addEventListener('resize', resize);
-  resize();
-  tick();
+  function layout() {
+    fitHeight();
+    drawTrees();
+    if (animate) sizeSnow();
+  }
+
+  window.addEventListener('resize', layout);
+  layout();
+  if (animate) tick();
 })();
 </script>
