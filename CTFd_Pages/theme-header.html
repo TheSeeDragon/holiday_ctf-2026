@@ -264,17 +264,17 @@ document.addEventListener('DOMContentLoaded', function () {
 document.addEventListener('DOMContentLoaded', function () {
   if (!/\/challenges\/?$/.test(window.location.pathname)) return;
 
-  /* A button counts as locked if CTFd disabled it, gave it a locked class,
-     or anonymized it (name shown as ???). */
-  var markLocked = function () {
+  /* CTFd marks a locked "preview" challenge only in the API data (type "hidden"),
+     not in the button markup. Fetch the list, then match buttons by their value (the challenge id). */
+  var root = (window.init && window.init.urlRoot) || '';
+  var lockedIds = {};
+  var lastFetch = 0, timer = null;
+
+  var apply = function () {
     var btns = document.querySelectorAll('.challenge-button');
     for (var i = 0; i < btns.length; i++) {
       var b = btns[i];
-      var text = b.textContent.replace(/\s+/g, ' ').trim();
-      var locked = b.disabled ||
-        b.classList.contains('challenge-locked') ||
-        b.getAttribute('aria-disabled') === 'true' ||
-        /^\?\?\?/.test(text);
+      var locked = !!lockedIds[b.value];
       if (locked !== b.classList.contains('hctf-locked')) {
         b.classList.toggle('hctf-locked', locked);
         if (locked) b.setAttribute('title', 'Locked: solve the previous challenge first');
@@ -282,10 +282,27 @@ document.addEventListener('DOMContentLoaded', function () {
       }
     }
   };
-  markLocked();
-  new MutationObserver(markLocked).observe(document.body, {
-    childList: true, subtree: true, characterData: true,
-    attributes: true, attributeFilter: ['disabled', 'aria-disabled']
-  });
+
+  var refresh = function () {
+    lastFetch = Date.now();
+    fetch(root + '/api/v1/challenges', { credentials: 'same-origin', headers: { 'Accept': 'application/json' } })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j || !j.success) return;
+        lockedIds = {};
+        j.data.forEach(function (c) { if (c.type === 'hidden') lockedIds[String(c.id)] = true; });
+        apply();
+      })
+      .catch(function () {});
+  };
+
+  /* The board re-renders after a solve. Re-apply at once, and re-fetch at most every 3 seconds. */
+  new MutationObserver(function () {
+    apply();
+    clearTimeout(timer);
+    timer = setTimeout(refresh, Math.max(500, 3000 - (Date.now() - lastFetch)));
+  }).observe(document.body, { childList: true, subtree: true });
+
+  refresh();
 });
 </script>
