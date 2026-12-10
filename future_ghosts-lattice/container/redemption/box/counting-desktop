@@ -1,0 +1,34 @@
+#!/usr/bin/env python3
+"""Counting House Desktop 3.2.1, lab build of the Camden Town branch app.
+
+Reads CountingHouseDesktop.ini next to it and opens the portal through the
+Camden Town uplink, exactly as the branch PC does. Prints what happened.
+"""
+import configparser, os, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, "/usr/local/lib/redemption")
+from tlsprobe import handshake
+
+ini = configparser.ConfigParser(inline_comment_prefixes=(";",))
+ini.read(os.environ.get("COUNTING_INI", os.path.join(HERE, "CountingHouseDesktop.ini")))
+t = ini["tls"]
+host, port = ini["lab"]["connect"].rsplit(":", 1)
+shares = set(t.get("key_shares", "").split(":"))
+groups = ":".join(("*" + g if g in shares else g) for g in t["groups"].split(":"))
+tls = "1.3" if t.get("min_version") == "1.3" else "any"
+timeout = int(t.get("handshake_timeout_ms", "10000")) / 1000
+
+print(f"session: opening https://counting.scrooge-marley.test/ via {host}:{port}")
+print(f"tls: offering groups {t['groups']}, key shares {t.get('key_shares', '')}")
+ok, group, detail = handshake(host, port, groups, tls=tls, timeout=timeout)
+if not ok and t.getboolean("legacy_groups_on_timeout", fallback=False):
+    print(f"tls: {detail}")
+    print("tls: retrying in compatibility mode (legacy group set)")
+    legacy = t["legacy_groups"].split(":")
+    ok, group, detail = handshake(host, port, ":".join(["*" + legacy[0]] + legacy[1:]), tls=tls, timeout=timeout)
+if ok:
+    print(f"tls: connected {detail} group={group}")
+    sys.exit(0)
+print(f"tls: failed: {detail}")
+sys.exit(1)

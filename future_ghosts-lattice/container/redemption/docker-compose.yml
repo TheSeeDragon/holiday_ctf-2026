@@ -1,0 +1,34 @@
+# Stage 6 on Ubuntu VM 1 in each team range.
+#   docker compose -p redemption up -d                 start
+#   docker compose -p redemption down -v && ... up -d  reset the team's box
+name: redemption
+services:
+  box:
+    image: ghosts-redemption
+    hostname: counting
+    environment:
+      ROOT_PASSWORD: "${REDEMPTION_ROOT_PASSWORD:-humbug}"
+    ports: ["2226:22"]
+    volumes: ["camden-pc:/srv/camden-pc"]
+    networks: [lab]
+    restart: unless-stopped
+    mem_limit: 512m
+    cpus: 1.0
+    pids_limit: 256
+  judge:
+    image: ghosts-redemption-judge
+    environment:
+      JUDGE_TARGET: box
+    ports: ["1845:1845"]
+    volumes: ["camden-pc:/srv/camden-pc:ro"]
+    networks: [lab]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+    mem_limit: 128m
+    cpus: 0.5
+networks:
+  lab: {}
+volumes:
+  camden-pc: {}

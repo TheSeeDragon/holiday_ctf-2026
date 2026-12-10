@@ -1,0 +1,26 @@
+SCROOGE & MARLEY
+Year-end ledger archive, closed 23 December 2035
+Prepared by the archive server. Locked with Marley-KEM 1.0.
+
+ACCOUNTS CLOSED IN 2035
+
+Account     Holder                         Reason                    Balance (GBP)
+C-0001      E. Scrooge (senior partner)    Deceased 21 Dec 2035              0.00
+C-0417      Fezziwig & Co.                 Collateral seized             -9,994.44
+C-0890      Caroline & husband             Debt transferred                  0.00
+C-1203      Camden Town branch             Closed after audit                0.00
+
+Note on C-0001. No instructions left. No one came to claim the effects.
+The bed curtains, the blankets and the shirt went to a dealer in marine
+stores off Cornhill, for a price the clerk did not record.
+
+OPEN ITEMS FOR 2036
+
+1. Breach of 2 November 2035. Every ledger session from 2021 to 2027 used
+   the old RSA tool. Assume all of it is read.
+2. Vault appliances. The firmware signing server was restored from a
+   snapshot after the failed patch of 19 November 2034. Signing carried on
+   from the restored state. Cheapside say this is fine.
+3. Marley-KEM review. Deferred to 2036 for budget reasons.
+
+Archive reference: Flag{t1ny_l4tt1c3_n0_m0urn3r5}

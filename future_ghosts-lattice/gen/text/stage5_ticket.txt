@@ -1,0 +1,23 @@
+Ticket SM-5120    Priority: high    Status: resolved
+Opened:  Tue 19 Nov 2034 09:20 by Facilities IT
+Queue:   Infrastructure
+
+Subject: vault-sign VM broken after November patching
+
+The monthly patch run on vault-sign (the Strongroom firmware signing server)
+failed half way. The root filesystem came up with errors and the signer
+service wouldn't start. We can't ship Strongroom firmware without it.
+
+-- Update 19 Nov 2034 11:35, Facilities IT --
+Reverted vault-sign to last night's snapshot "pre-patch 2034-11-18". Signer
+starts fine. To stop this happening again, the disk is now independent,
+non-persistent: the VM goes back to the clean snapshot every time it powers
+off. Nothing on that box needs to be kept anyway, the signing key is
+already in the snapshot.
+
+-- Update 20 Nov 2034 09:02, Security (E. Marley's office) --
+Approved. Reminder that the signer uses the new hash-based signatures for
+the post-quantum programme, so there is no quantum risk to the vault.
+
+-- Update 4 Jul 2035 14:10, Facilities IT --
+Closing. No problems since November.

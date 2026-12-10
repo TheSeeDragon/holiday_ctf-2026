@@ -1,0 +1,8 @@
+#!/bin/sh
+# PID 1 for the Redemption box: start the lab services, then wait.
+[ -f /etc/ssh/ssh_host_ed25519_key ] || ssh-keygen -A >/dev/null
+mkdir -p /run/sshd /run/svc
+svc start sshd
+svc start counting
+svc start gatehouse
+exec sleep infinity

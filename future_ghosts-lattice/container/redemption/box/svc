@@ -1,0 +1,34 @@
+#!/bin/sh
+# svc: start, stop, restart, status or tail a lab service.
+# Services: counting (the portal), gatehouse (ludgate), sshd
+usage() { echo "usage: svc start|stop|restart|status|logs counting|gatehouse|sshd"; exit 2; }
+[ $# -eq 2 ] || usage
+act=$1; name=$2
+case $name in
+  counting)  cmd=/usr/local/sbin/countingd ;;
+  gatehouse) cmd=/usr/local/sbin/gatehoused ;;
+  sshd)      cmd="/usr/sbin/sshd -D -e" ;;
+  *) usage ;;
+esac
+pidf=/run/svc/$name.pid; logf=/var/log/svc-$name.log
+mkdir -p /run/svc
+running() { [ -f "$pidf" ] && kill -0 "$(cat "$pidf")" 2>/dev/null; }
+start() {
+  if running; then echo "$name: already running (pid $(cat "$pidf"))"; return 0; fi
+  nohup $cmd >>"$logf" 2>&1 &
+  echo $! >"$pidf"; sleep 1
+  if running; then echo "$name: started (pid $(cat "$pidf"))"
+  else echo "$name: failed to start. Last lines of $logf:"; tail -n 5 "$logf"; return 1; fi
+}
+stop() {
+  if running; then kill "$(cat "$pidf")"; sleep 0.5; echo "$name: stopped"; else echo "$name: not running"; fi
+  rm -f "$pidf"
+}
+case $act in
+  start) start ;;
+  stop) stop ;;
+  restart) stop; start ;;
+  status) if running; then echo "$name: running (pid $(cat "$pidf"))"; else echo "$name: stopped"; fi ;;
+  logs) tail -n 40 "$logf" ;;
+  *) usage ;;
+esac

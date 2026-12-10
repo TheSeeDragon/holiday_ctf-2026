@@ -1,0 +1,41 @@
+CHEAPSIDE CRYPTOGRAPHIC CONSULTANTS
+Engagement SM-PQ-2035/03 for Scrooge & Marley
+Deliverable 4: Marley-KEM 1.0, design note
+Issued 14 November 2035
+
+1. Background
+
+After the incident (see the firm's notice of 2 November 2035), Scrooge &
+Marley asked us for a post-quantum way to lock the ledger archive before the
+year-end close. The board set three conditions: it must be ready by
+Christmas, it must run on the shop tills, and it must not cost more than
+the existing licence for the old RSA tool.
+
+2. Design
+
+Marley-KEM uses the same mathematics as NIST's ML-KEM (FIPS 203): module
+learning with errors over the ring Z_q[X]/(X^N + 1) with q = 3329. We keep
+the modulus, the noise distribution (eta = 2) and the compression of u and v
+(du = 10, dv = 4). We changed one thing. ML-KEM uses polynomials of degree
+256. The tills have 8 KB of RAM, so we use N = 16. With K = 2 the public key
+is 32 numbers plus a 32-byte seed.
+
+Each ciphertext carries 16 bits. To wrap a 256-bit archive key we encrypt it
+in 16 chunks.
+
+3. Security
+
+The secret s is 32 coefficients, each from {-2, -1, 0, 1, 2}. An attacker
+must try 5^32, about 2^74, secrets. Grover's algorithm would take the square
+root, about 2^37, which is not practical on any quantum computer known
+today. Because the scheme is lattice-based, Shor's algorithm doesn't apply.
+
+We consider Marley-KEM safe for archive protection until at least 2050.
+
+4. Use
+
+  keygen     once, on the archive server. Secret key kept on the server only.
+  wrap_key   at year-end close. The archive key is then deleted.
+  unwrap_key when the auditors need the archive.
+
+Reference implementation: marley_kem.py (standard library only).

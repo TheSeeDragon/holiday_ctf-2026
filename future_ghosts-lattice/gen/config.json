@@ -1,0 +1,296 @@
+{
+  "seed": "ghosts-lattice-2026-v1",
+  "archive_mtime": 1798156800,
+  "domain": "scrooge-marley.test",
+  "resolver": "203.0.113.53",
+  "capture_start": "2026-12-24T18:00:00Z",
+  "capture_hours": 6,
+  "branch_nat": "192.0.2.40",
+  "stage1": {
+    "flag": "Flag{SM-02,SM-03,SM-05,SM-07,SM-09,SM-12}",
+    "services": [
+      {
+        "id": "SM-01",
+        "host": "www",
+        "ip": "198.51.100.10",
+        "port": 443,
+        "kind": "tls13",
+        "sessions": 5,
+        "groups": [
+          "X25519MLKEM768",
+          "x25519",
+          "secp256r1",
+          "secp384r1"
+        ],
+        "shares": [
+          "X25519MLKEM768",
+          "x25519"
+        ],
+        "server": "X25519MLKEM768",
+        "claim": [
+          "Public website",
+          "X25519MLKEM768, x25519",
+          "ECDSA P-256",
+          "At risk: classical certificate",
+          "ML-DSA certificate planned for 2027"
+        ]
+      },
+      {
+        "id": "SM-02",
+        "host": "mail",
+        "ip": "198.51.100.25",
+        "port": 25,
+        "kind": "smtp",
+        "sessions": 3,
+        "groups": [
+          "secp256r1",
+          "secp384r1",
+          "x25519"
+        ],
+        "shares": [
+          "secp256r1"
+        ],
+        "server": "secp256r1",
+        "claim": [
+          "Inbound mail (SMTP STARTTLS)",
+          "TLS 1.3 library defaults",
+          "RSA-3072",
+          "Safe: RSA-3072 exceeds 2030 guidance",
+          ""
+        ]
+      },
+      {
+        "id": "SM-03",
+        "host": "api",
+        "ip": "198.51.100.11",
+        "port": 443,
+        "kind": "tls13",
+        "pq_sigalgs": true,
+        "sessions": 4,
+        "groups": [
+          "x25519",
+          "secp256r1"
+        ],
+        "shares": [
+          "x25519"
+        ],
+        "server": "x25519",
+        "claim": [
+          "Client API",
+          "x25519",
+          "ML-DSA-65",
+          "Quantum-safe: ML-DSA certificate deployed",
+          "First PQ service at S&M"
+        ]
+      },
+      {
+        "id": "SM-04",
+        "host": "git",
+        "ip": "198.51.100.22",
+        "port": 22,
+        "kind": "ssh",
+        "sessions": 3,
+        "client": "SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.5",
+        "client_kex": "openssh96",
+        "server_ver": "SSH-2.0-OpenSSH_9.9",
+        "claim": [
+          "Source code (SSH)",
+          "OpenSSH defaults",
+          "ssh-ed25519",
+          "At risk: Ed25519 host key",
+          ""
+        ]
+      },
+      {
+        "id": "SM-05",
+        "host": "ledger",
+        "ip": "198.51.100.12",
+        "port": 443,
+        "kind": "tls12rsa",
+        "sessions": 1,
+        "claim": [
+          "Ledger service (legacy desktop client)",
+          "RSA key transport",
+          "RSA-2048",
+          "Accepted risk: internal clients only",
+          "Decommission planned 2029"
+        ]
+      },
+      {
+        "id": "SM-06",
+        "host": "vpn",
+        "ip": "198.51.100.14",
+        "port": 443,
+        "kind": "tls13",
+        "sessions": 4,
+        "groups": [
+          "X25519MLKEM768",
+          "x25519",
+          "secp256r1"
+        ],
+        "shares": [
+          "x25519"
+        ],
+        "server": "x25519",
+        "hrr_to": "X25519MLKEM768",
+        "claim": [
+          "Staff VPN",
+          "X25519MLKEM768 preferred",
+          "ECDSA P-384",
+          "Quantum-safe",
+          ""
+        ]
+      },
+      {
+        "id": "SM-07",
+        "host": "counting",
+        "ip": "198.51.100.13",
+        "port": 443,
+        "kind": "tls13",
+        "branch_fallback": 2,
+        "sessions": 4,
+        "groups": [
+          "X25519MLKEM768",
+          "x25519",
+          "secp256r1",
+          "secp384r1"
+        ],
+        "shares": [
+          "X25519MLKEM768",
+          "x25519"
+        ],
+        "server": "X25519MLKEM768",
+        "claim": [
+          "Counting House client portal",
+          "X25519MLKEM768 preferred",
+          "ECDSA P-256",
+          "Quantum-safe",
+          "Branch offices use the desktop app"
+        ]
+      },
+      {
+        "id": "SM-08",
+        "host": "payroll",
+        "ip": "198.51.100.15",
+        "port": 443,
+        "kind": "tls13",
+        "sessions": 2,
+        "groups": [
+          "SecP256r1MLKEM768",
+          "secp256r1",
+          "secp384r1"
+        ],
+        "shares": [
+          "SecP256r1MLKEM768"
+        ],
+        "server": "SecP256r1MLKEM768",
+        "claim": [
+          "Payroll",
+          "SecP256r1MLKEM768",
+          "RSA-2048",
+          "Quantum-safe",
+          "FIPS mode"
+        ]
+      },
+      {
+        "id": "SM-09",
+        "host": "bastion",
+        "ip": "198.51.100.23",
+        "port": 22,
+        "kind": "ssh",
+        "sessions": 3,
+        "client": "SSH-2.0-OpenSSH_8.9p1 Ubuntu-3ubuntu0.10",
+        "client_kex": "openssh89",
+        "server_ver": "SSH-2.0-OpenSSH_9.9",
+        "claim": [
+          "SSH bastion",
+          "OpenSSH 9.9 defaults (mlkem768x25519-sha256)",
+          "ssh-ed25519",
+          "Quantum-safe",
+          ""
+        ]
+      },
+      {
+        "id": "SM-10",
+        "host": "backup",
+        "ip": "198.51.100.24",
+        "port": 22,
+        "kind": "ssh",
+        "sessions": 2,
+        "client": "SSH-2.0-OpenSSH_10.0",
+        "client_kex": "openssh100",
+        "server_ver": "SSH-2.0-OpenSSH_9.9",
+        "claim": [
+          "Offsite backup (SFTP)",
+          "OpenSSH 9.9 defaults",
+          "ssh-ed25519",
+          "Quantum-safe",
+          "Nightly at 23:30"
+        ]
+      },
+      {
+        "id": "SM-11",
+        "host": "tills",
+        "ip": "198.51.100.17",
+        "port": 443,
+        "kind": "tls13",
+        "sessions": 4,
+        "groups": [
+          "MLKEM1024"
+        ],
+        "shares": [
+          "MLKEM1024"
+        ],
+        "server": "MLKEM1024",
+        "claim": [
+          "Shop till network",
+          "MLKEM1024 only",
+          "ECDSA P-384",
+          "Quantum-safe",
+          "Tills replaced 2026"
+        ]
+      },
+      {
+        "id": "SM-12",
+        "host": "hr",
+        "ip": "198.51.100.16",
+        "port": 443,
+        "kind": "tls13",
+        "sessions": 3,
+        "groups": [
+          "secp384r1"
+        ],
+        "shares": [
+          "secp384r1"
+        ],
+        "server": "secp384r1",
+        "claim": [
+          "HR portal",
+          "secp384r1 (CNSA 1.0)",
+          "ECDSA P-384",
+          "Quantum-safe: CNSA suite",
+          ""
+        ]
+      }
+    ]
+  },
+  "stage3": {
+    "flag": "Flag{wh4t_0ld_j03_h4rv3st3d}",
+    "client_ip": "203.0.113.61"
+  },
+  "stage2": {
+    "flag": "Flag{BR-DLP-07-legacy_groups_on_timeout}",
+    "rule": "BR-DLP-07",
+    "setting": "legacy_groups_on_timeout",
+    "branch_pc": "10.40.0.23"
+  },
+  "stage4": {
+    "flag": "Flag{t1ny_l4tt1c3_n0_m0urn3r5}"
+  },
+  "stage5": {
+    "flag": "Flag{th3_st4t3_d1d_n0t_p3rs1st}"
+  },
+  "stage6": {
+    "flag": "Flag{g0d_bl3ss_us_3v3ry_0n3}"
+  }
+}

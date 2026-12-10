@@ -1,0 +1,12 @@
+# The ghost's verdict (stage 6 judge). Separate image, so the flag never
+# exists on the box players are root on.
+FROM ghosts-redemption
+RUN rm -f /etc/ssh/sshd_config && useradd --uid 10003 --no-create-home --shell /usr/sbin/nologin judge \
+ && mkdir -p /opt/judge
+COPY judge/judge.py /opt/judge/judge.py
+COPY build/flag.txt /opt/judge/flag.txt
+RUN chown root:judge /opt/judge/flag.txt && chmod 0440 /opt/judge/flag.txt && chmod 0444 /opt/judge/judge.py
+USER 10003
+ENV JUDGE_TARGET=box JUDGE_PORT=1845 PYTHONUNBUFFERED=1
+EXPOSE 1845
+CMD ["python3", "-I", "/opt/judge/judge.py"]

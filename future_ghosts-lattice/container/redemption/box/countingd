@@ -1,0 +1,40 @@
+#!/usr/bin/env python3
+"""Counting House portal, lab build. Reads /etc/counting/server.conf and runs
+the TLS server (OpenSSL s_server). Restart after edits: svc restart counting"""
+import os, sys
+
+CONF = os.environ.get("COUNTING_CONF", "/etc/counting/server.conf")
+VERS = {"TLSv1.2": 12, "TLSv1.3": 13}
+
+
+def load(path):
+    c = {}
+    for n, line in enumerate(open(path), 1):
+        line = line.split("#", 1)[0].strip()
+        if not line:
+            continue
+        if "=" not in line:
+            sys.exit(f"{path}:{n}: expected key = value")
+        k, v = (x.strip() for x in line.split("=", 1))
+        c[k] = v
+    return c
+
+
+c = load(CONF)
+try:
+    lo, hi = VERS[c.get("min_protocol", "TLSv1.2")], VERS[c.get("max_protocol", "TLSv1.3")]
+except KeyError as e:
+    sys.exit(f"{CONF}: unknown protocol {e}. Use TLSv1.2 or TLSv1.3")
+if lo > hi:
+    sys.exit(f"{CONF}: min_protocol is above max_protocol")
+args = [os.environ.get("OPENSSL", "openssl"), "s_server", "-accept", c.get("listen", "443"),
+        "-cert", c["cert"], "-key", c["key"], "-groups", c["groups"], "-www", "-quiet",
+        "-no_ssl3", "-no_tls1", "-no_tls1_1"]
+if lo > 12:
+    args.append("-no_tls1_2")
+if hi < 13:
+    args.append("-no_tls1_3")
+if c.get("ciphers12"):
+    args += ["-cipher", c["ciphers12"]]
+print("countingd:", " ".join(args), flush=True)
+os.execvp(args[0], args)

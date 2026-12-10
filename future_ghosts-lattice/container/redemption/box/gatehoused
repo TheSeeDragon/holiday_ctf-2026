@@ -1,0 +1,170 @@
+#!/usr/bin/env python3
+"""Gatehouse OS lab emulator for ludgate. Reads /etc/gatehouse/gatehouse.conf.
+Restart after edits: svc restart gatehouse
+
+Only the parts of Gatehouse that matter here are emulated: object groups,
+TLS profiles, and rules evaluated top to bottom, first match wins. Traffic
+enters through the lab uplinks defined in the config, each with a fixed
+source address. A "first segment" holds 1448 bytes of TCP payload (MSS 1460
+less TCP timestamps), the same as on the real exchange link.
+"""
+import asyncio, ipaddress, os, re, struct, sys, time
+
+CONF = os.environ.get("GATEHOUSE_CONF", "/etc/gatehouse/gatehouse.conf")
+LOG = os.environ.get("GATEHOUSE_LOG", "/var/log/gatehouse.log")
+FIRST_SEGMENT = 1448
+
+
+class ConfError(Exception):
+    pass
+
+
+def parse(path):
+    groups, profiles, rules, uplinks, forwards = {}, {}, [], [], {}
+    block, cur = None, None
+    for n, raw in enumerate(open(path), 1):
+        line = raw.split("!", 1)[0].rstrip()
+        if not line.strip():
+            continue
+        words = line.split()
+        indented = raw[:1].isspace()
+        try:
+            if not indented:
+                block, cur = words[0], None
+                if words[0] == "object-group" and words[1] == "network":
+                    cur = groups.setdefault(words[2], [])
+                elif words[0] == "tls-profile":
+                    cur = profiles.setdefault(words[1], {"parse": "first-segment", "max": 16384, "incomplete": "allow"})
+                elif words[0] == "rule":
+                    cur = {"id": words[1], "src": "any", "dst": "any", "port": "any", "tls": None, "action": "permit"}
+                    rules.append(cur)
+                elif words[0] == "uplink":       # uplink NAME listen PORT source IP
+                    uplinks.append((words[1], int(words[3]), words[5]))
+                elif words[0] == "lab-forward":  # lab-forward IP PORT to IP PORT
+                    forwards[(words[1], int(words[2]))] = (words[4], int(words[5]))
+                continue
+            if block == "object-group" and cur is not None:
+                if words[0] == "host":
+                    cur.append(ipaddress.ip_network(words[1] + "/32"))
+                elif words[0] == "network":
+                    cur.append(ipaddress.ip_network(words[1], strict=False))
+            elif block == "tls-profile" and cur is not None:
+                if words[0] == "hello-parse":
+                    cur["parse"] = words[1]
+                    if "max-bytes" in words:
+                        cur["max"] = int(words[words.index("max-bytes") + 1])
+                elif words[0] == "on-incomplete-hello":
+                    cur["incomplete"] = words[1]
+            elif block == "rule" and cur is not None:
+                if words[0] == "from":
+                    cur["src"] = words[-1] if words[-2] == "source" else "any"
+                elif words[0] == "to":
+                    m = re.search(r"destination (any|host ([\d. ]+?))(?: port (\d+))?$", line.strip())
+                    if not m:
+                        raise ConfError("bad 'to' line")
+                    cur["dst"] = "any" if m.group(1) == "any" else m.group(2).split()
+                    cur["port"] = int(m.group(3)) if m.group(3) else "any"
+                elif words[0] == "tls-inspect":
+                    cur["tls"] = words[1]
+                elif words[0] == "action":
+                    cur["action"] = words[1]
+        except (IndexError, ValueError, ConfError) as e:
+            raise ConfError(f"{path}:{n}: cannot parse '{line.strip()}' ({e})")
+    for r in rules:
+        if r["tls"] and r["tls"] not in profiles:
+            raise ConfError(f"rule {r['id']}: unknown tls-profile {r['tls']}")
+        if r["src"] not in ("any",) and r["src"] not in groups:
+            raise ConfError(f"rule {r['id']}: unknown object-group {r['src']}")
+    if not uplinks or not forwards:
+        raise ConfError("no uplink or lab-forward lines")
+    return groups, profiles, rules, uplinks, forwards
+
+
+def log(msg):
+    with open(LOG, "a") as f:
+        f.write(time.strftime("%b %d %H:%M:%S") + f" ludgate gatehouse[{os.getpid()}]: {msg}\n")
+
+
+def match(rule, groups, src, dst, port):
+    if rule["src"] != "any" and not any(ipaddress.ip_address(src) in net for net in groups[rule["src"]]):
+        return False
+    if rule["dst"] != "any" and dst not in rule["dst"]:
+        return False
+    return rule["port"] in ("any", port)
+
+
+async def pipe(r, w):
+    try:
+        while data := await r.read(65536):
+            w.write(data)
+            await w.drain()
+    except (ConnectionError, asyncio.CancelledError):
+        pass
+    finally:
+        try:
+            w.close()
+        except Exception:
+            pass
+
+
+async def flow(reader, writer, cfg, src, sport_hint):
+    groups, profiles, rules, uplinks, forwards = cfg
+    (dst, dport), (fip, fport) = next(iter(forwards.items()))
+    sport = writer.get_extra_info("peername")[1]
+    rule = next((r for r in rules if match(r, groups, src, dst, dport)), None)
+    tag = f"src={src}:{sport} dst={dst}:{dport}"
+    if rule is None or rule["action"] != "permit":
+        log(f"flow-drop rule={rule['id'] if rule else 'implicit'} reason=policy proto=tcp {tag} silent=yes")
+        writer.close()
+        return
+    log(f"flow-open rule={rule['id']} action=permit proto=tcp {tag}")
+    first = b""
+    if rule["tls"]:
+        prof = profiles[rule["tls"]]
+        try:
+            head = await asyncio.wait_for(reader.readexactly(5), 30)
+            body = await asyncio.wait_for(reader.readexactly(struct.unpack(">H", head[3:5])[0]), 30)
+        except (asyncio.IncompleteReadError, asyncio.TimeoutError, ConnectionError):
+            writer.close()
+            return
+        first = head + body
+        limit = FIRST_SEGMENT if prof["parse"] == "first-segment" else prof["max"]
+        if head[0] == 22 and len(first) > limit:
+            log(f"tls-inspect rule={rule['id']} profile={rule['tls']} {tag} hello=incomplete have={limit} need={len(first)}")
+            if prof["incomplete"] == "drop-flow":
+                log(f"flow-drop rule={rule['id']} reason=on-incomplete-hello {tag} silent=yes")
+                try:  # black-hole the flow: the client sees nothing until it gives up
+                    while await asyncio.wait_for(reader.read(65536), 60):
+                        pass
+                except (asyncio.TimeoutError, ConnectionError):
+                    pass
+                writer.close()
+                return
+        else:
+            log(f"tls-inspect rule={rule['id']} profile={rule['tls']} {tag} hello=complete verdict=pass")
+    try:
+        ur, uw = await asyncio.open_connection(fip, fport)
+    except OSError:
+        log(f"flow-reset rule={rule['id']} reason=upstream-unreachable {tag}")
+        writer.close()
+        return
+    uw.write(first)
+    await asyncio.gather(pipe(reader, uw), pipe(ur, writer))
+
+
+async def main():
+    try:
+        cfg = parse(CONF)
+    except (ConfError, OSError) as e:
+        print("gatehoused: config error:", e, file=sys.stderr)
+        sys.exit(1)
+    servers = []
+    for name, port, src in cfg[3]:
+        servers.append(await asyncio.start_server(lambda r, w, s=src: flow(r, w, cfg, s, None), "0.0.0.0", port))
+        print(f"gatehoused: uplink {name} on port {port} as source {src}", flush=True)
+    log(f"config loaded: {len(cfg[2])} rules, {len(cfg[1])} tls-profiles")
+    await asyncio.gather(*(s.serve_forever() for s in servers))
+
+
+if __name__ == "__main__":
+    asyncio.run(main())

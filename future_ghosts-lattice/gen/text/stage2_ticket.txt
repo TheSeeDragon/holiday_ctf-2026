@@ -1,0 +1,25 @@
+Ticket SM-4471    Priority: low    Status: closed (cannot reproduce)
+Opened:  Mon 28 Dec 2026 09:12 by Tim Cratchit (Camden Town branch)
+Queue:   Network
+
+Subject: Counting House desktop app slow to open at Camden Town
+
+Since the November rollout the Counting House app at Camden Town takes about
+ten seconds to open, every time. After that it works fine. The website is
+quick from home. Southwark says theirs is fine but they don't use the
+desktop app.
+
+What I've checked:
+- DNS answers straight away.
+- Ping to counting.scrooge-marley.test is 11 ms, no loss.
+- Tried another PC in the branch, same ten seconds.
+- App was upgraded to 3.2.1 on 2 Dec. Release notes say "Improved
+  compatibility with older network equipment."
+
+Attached: branch LAN capture and app log from 24 Dec, our ludgate config and
+log for the same evening (thanks to the network team), and the app's ini.
+
+-- Update Tue 29 Dec 2026 14:40, network team --
+Firewall shows the flows permitted. Path MTU is fine. App connects in the
+end, so the connection works. Closing as cannot reproduce. Suggest the
+branch reboot the PCs.
