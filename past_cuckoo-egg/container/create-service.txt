@@ -1,0 +1,23 @@
+cat > /etc/systemd/system/ssh-cuckoo.service <<'EOF'
+[Unit]
+Description=Cuckoo's Egg player SSH (port 2222)
+After=network-online.target docker.service
+Wants=network-online.target docker.service
+
+[Service]
+ExecStartPre=/usr/sbin/sshd -t -f /etc/ssh/sshd_cuckoo_config
+# Kill any box left over from before a crash or reboot.
+ExecStartPre=-/bin/sh -c 'docker ps -q --filter label=cuckoo.box | xargs -r docker kill'
+ExecStart=/usr/sbin/sshd -D -f /etc/ssh/sshd_cuckoo_config
+ExecReload=/bin/kill -HUP $MAINPID
+# A restart of this service leaves players' sessions running.
+KillMode=process
+Restart=on-failure
+RestartSec=5
+RuntimeDirectory=sshd
+RuntimeDirectoryMode=0755
+RuntimeDirectoryPreserve=yes
+
+[Install]
+WantedBy=multi-user.target
+EOF
