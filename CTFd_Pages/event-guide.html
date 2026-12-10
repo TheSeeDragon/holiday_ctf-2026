@@ -10,10 +10,16 @@
     padding: 3rem 1.5rem 4rem;
     background: linear-gradient(180deg, #07162a 0%, #0f2a48 55%, #1c3f63 100%);
     color: #dbe4ee;
-    font-family: 'JetBrainsMono Nerd Font Mono', 'JetBrainsMono NFM', 'JetBrainsMono Nerd Font', 'JetBrains Mono', ui-monospace, monospace;
-    font-size: .95rem;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    font-size: 1rem;
     line-height: 1.65;
   }
+/* Monospace for the page title, section numbers and code, to match the index page */
+  .hctf-guide h1,
+  .hctf-guide h2 .hctf-num,
+  .hctf-guide code {
+    font-family: 'JetBrainsMono Nerd Font Mono', 'JetBrainsMono NFM', 'JetBrainsMono Nerd Font', 'JetBrains Mono', ui-monospace, monospace;
+  } 
   .hctf-guide .hctf-wrap { max-width: 780px; margin: 0 auto; }
 
   .hctf-guide h1 {
@@ -52,7 +58,7 @@
     font-weight: 800;
     color: #fff;
   }
-  .hctf-guide h2 .hctf-num { font-size: 1rem; color: #2f8a5a; }
+  .hctf-guide h2 .hctf-num {  color: #2f8a5a; }
   .hctf-guide section.hctf-red h2 .hctf-num { color: #e63946; }
   .hctf-guide h3 { margin: 1.5rem 0 .5rem; font-size: 1rem; font-weight: 700; color: #fff; }
   .hctf-guide p, .hctf-guide ol, .hctf-guide ul { margin: 0 0 1rem; }
@@ -64,8 +70,7 @@
     border-radius: 4px;
     background: rgba(255,255,255,.08);
     color: #f6f1d5;
-    font-family: inherit;
-    font-size: .9em;
+    font-size: .88em;
   }
 
   .hctf-guide table.hctf-creds {
@@ -90,7 +95,7 @@
   }
   .hctf-guide .hctf-callout.hctf-warn { border-left-color: #e63946; }
 
-  .hctf-guide .btn { border-radius: 999px; font-family: inherit; }
+  .hctf-guide .btn { border-radius: 999px; }
   .hctf-guide .btn-primary { background: #c1121f; border-color: #c1121f; }
   .hctf-guide .btn-primary:hover,
   .hctf-guide .btn-primary:focus { background: #e63946; border-color: #e63946; }

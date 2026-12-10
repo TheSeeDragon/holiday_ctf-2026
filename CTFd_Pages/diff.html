@@ -1,0 +1,202 @@
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;800&display=swap">
+<style>
+  body { overflow-x: hidden; }
+
+  .hctf-guide {
+    box-sizing: border-box;
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    min-height: calc(100vh - 56px);
+    padding: 3rem 1.5rem 4rem;
+    background: linear-gradient(180deg, #07162a 0%, #0f2a48 55%, #1c3f63 100%);
+    color: #dbe4ee;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+  /* Monospace for the page title, section numbers and code, to match the index page */
+  .hctf-guide h1,
+  .hctf-guide h2 .hctf-num,
+  .hctf-guide code {
+    font-family: 'JetBrainsMono Nerd Font Mono', 'JetBrainsMono NFM', 'JetBrainsMono Nerd Font', 'JetBrains Mono', ui-monospace, monospace;
+  }
+  .hctf-guide .hctf-wrap { max-width: 780px; margin: 0 auto; }
+
+  .hctf-guide h1 {
+    margin: 0 0 .5rem;
+    font-size: clamp(2.2rem, 6vw, 3.4rem);
+    font-weight: 800;
+    letter-spacing: -.02em;
+    color: #fff;
+  }
+  .hctf-guide h1 span { color: #2f8a5a; }
+  .hctf-guide .hctf-lead { margin: 0 0 2.5rem; color: #9fb3c8; }
+
+  .hctf-guide nav.hctf-toc { margin-bottom: 2.5rem; }
+  .hctf-guide nav.hctf-toc a {
+    display: inline-block;
+    margin: 0 .5rem .5rem 0;
+    padding: .3rem .9rem;
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 999px;
+    color: #dbe4ee;
+    text-decoration: none;
+  }
+  .hctf-guide nav.hctf-toc a:hover { border-color: #2f8a5a; color: #fff; }
+
+  .hctf-guide section {
+    padding: 2.25rem 0 1rem;
+    border-top: 1px solid rgba(255,255,255,.12);
+    scroll-margin-top: 80px;
+  }
+  .hctf-guide h2 {
+    display: flex;
+    align-items: baseline;
+    gap: .9rem;
+    margin: 0 0 1.25rem;
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: #fff;
+  }
+  .hctf-guide h2 .hctf-num { color: #2f8a5a; }
+  .hctf-guide section.hctf-red h2 .hctf-num { color: #e63946; }
+  .hctf-guide h3 { margin: 1.5rem 0 .5rem; font-size: 1rem; font-weight: 700; color: #fff; }
+  .hctf-guide p, .hctf-guide ol, .hctf-guide ul { margin: 0 0 1rem; }
+  .hctf-guide li { margin-bottom: .35rem; }
+  .hctf-guide a { color: #6fcf97; }
+
+  .hctf-guide code {
+    padding: .1rem .4rem;
+    border-radius: 4px;
+    background: rgba(255,255,255,.08);
+    color: #f6f1d5;
+    font-size: .88em;
+  }
+
+  .hctf-guide table.hctf-creds {
+    width: 100%;
+    margin: 0 0 1.25rem;
+    border-collapse: collapse;
+  }
+  .hctf-guide table.hctf-creds th,
+  .hctf-guide table.hctf-creds td {
+    padding: .55rem .75rem;
+    border-bottom: 1px solid rgba(255,255,255,.1);
+    text-align: left;
+    vertical-align: top;
+  }
+  .hctf-guide table.hctf-creds th { width: 38%; color: #9fb3c8; font-weight: 500; }
+
+  .hctf-guide .hctf-callout {
+    margin: 0 0 1rem;
+    padding-left: 1rem;
+    border-left: 2px solid #2f8a5a;
+    color: #c9d6e3;
+  }
+  .hctf-guide .hctf-callout.hctf-warn { border-left-color: #e63946; }
+
+  .hctf-guide .btn { border-radius: 999px; }
+  .hctf-guide .btn-primary { background: #c1121f; border-color: #c1121f; }
+  .hctf-guide .btn-primary:hover,
+  .hctf-guide .btn-primary:focus { background: #e63946; border-color: #e63946; }
+  .hctf-guide .hctf-actions { margin-top: 2.5rem; text-align: center; }
+</style>
+
+<div class="hctf-guide">
+  <div class="hctf-wrap">
+
+    <h1>Event <span>Guide</span></h1>
+    <p class="hctf-lead">Read this before you start. It takes five minutes and saves you an hour.</p>
+
+    <nav class="hctf-toc">
+      <a href="#start-here">1. Start here</a>
+      <a href="#notes">2. Keep notes</a>
+      <a href="#ai">3. A note on AI</a>
+    </nav>
+
+    <section id="start-here">
+      <h2><span class="hctf-num">01</span>Start here</h2>
+      <p>Each team gets its own range: a Kali VM plus the challenge machines. Kali is your workstation. You do everything from there.</p>
+
+      <h3>Connect to your Kali VM</h3>
+      <ol>
+        <li>Open Guacamole at <code>GUACAMOLE_URL</code>.</li>
+        <li>Sign in with your Guacamole account.</li>
+        <li>Pick your Kali VM from the list. You only see the machines you have access to.</li>
+        <li>Log in to Kali with the credentials below.</li>
+      </ol>
+
+      <table class="hctf-creds">
+        <tr><th>Guacamole URL</th><td><code>GUACAMOLE_URL</code></td></tr>
+        <tr><th>Guacamole username</th><td><code>GUAC_USER</code></td></tr>
+        <tr><th>Guacamole password</th><td><code>GUAC_PASS</code></td></tr>
+        <tr><th>Kali username</th><td><code>KALI_USER</code></td></tr>
+        <tr><th>Kali password</th><td><code>KALI_PASS</code></td></tr>
+      </table>
+      <div class="hctf-callout">
+        Press <code>Ctrl+Alt+Shift</code> in a Guacamole session to open its menu. Use it to copy and paste between your computer and Kali.
+      </div>
+
+      <h3>Reach the CTF platform</h3>
+      <ol>
+        <li>Open Firefox on your Kali VM.</li>
+        <li>Go to <code>http://ctf</code>.</li>
+        <li>Log in, then join your team.</li>
+      </ol>
+      <div class="hctf-callout">
+        <code>ctf</code> is already in the Kali hosts file. If the page does not load, check <code>/etc/hosts</code> on Kali and tell an organizer.
+      </div>
+
+      <h3>Good to know</h3>
+      <ul>
+        <li>Flags use the format <code>Flag{...}</code>.</li>
+        <li>The range has no internet access. Kali can reach the CTF platform and the machines in your range.</li>
+        <li>Need an extra tool? Kali has a local copy of the Kali package repo. Run <code>apt search &lt;name&gt;</code> to check if a package is there, then <code>sudo apt install &lt;package&gt;</code>.</li>
+        <li>Credentials for the other machines in your range are in the challenge descriptions.</li>
+        <li>You have root or admin on your range machines. If you break one, you break it for your whole team.</li>
+      </ul>
+    </section>
+
+    <section id="notes">
+      <h2><span class="hctf-num">02</span>Keep notes</h2>
+      <p>Good notes are the difference between solving a challenge and solving it twice. Start a notes file on Kali before you run your first command.</p>
+
+      <h3>What to write down</h3>
+      <ul>
+        <li>Every command that worked, and the ones that did not.</li>
+        <li>Hosts, ports, users, passwords and keys you find.</li>
+        <li>Where each flag came from and how you got it.</li>
+        <li>Dead ends, so you and your team do not walk them again.</li>
+        <li>Ideas you have not tried yet.</li>
+      </ul>
+
+      <h3>Why it matters</h3>
+      <ul>
+        <li>Challenges chain together. Something you find early often unlocks a later stage.</li>
+        <li>Your teammates can pick up where you left off.</li>
+        <li>A machine reset wipes everything on it. Keep notes on Kali, not on the target machines.</li>
+        <li>Notes turn into write-ups, and write-ups are how the lessons stick after the event.</li>
+      </ul>
+    </section>
+
+    <section id="ai" class="hctf-red">
+      <h2><span class="hctf-num">03</span>A note on AI</h2>
+      <p>This event is here for you to learn. An AI tool can hand you a flag, but it takes away the part that makes you better at this work. Please leave it closed.</p>
+
+      <h3>When you get stuck</h3>
+      <ol>
+        <li>Try it yourself first. Read the challenge text again, check your notes, read the man pages and tool docs, and talk it through with your team.</li>
+        <li>Unlock a hint on the challenge in the CTF platform.</li>
+        <li>Ask the challenge creator. They want to help you get there.</li>
+      </ol>
+      <div class="hctf-callout hctf-warn">
+        Being stuck is part of the work. The struggle is where you learn the most.
+      </div>
+    </section>
+
+    <div class="hctf-actions">
+      <a href="/challenges" class="btn btn-primary btn-lg">Go to Challenges</a>
+    </div>
+
+  </div>
+</div>
