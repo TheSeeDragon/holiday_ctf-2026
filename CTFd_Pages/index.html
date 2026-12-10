@@ -1,13 +1,28 @@
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;800&display=swap">
 <style>
+  /* Uses a locally installed JetBrains Mono Nerd Font first, then JetBrains Mono from Google Fonts. */
+  .hctf-hero, .hctf-hero .btn {
+    font-family: 'JetBrainsMono Nerd Font Mono', 'JetBrainsMono NFM', 'JetBrainsMono Nerd Font', 'JetBrains Mono', ui-monospace, monospace;
+  }
+  /* Height of the CTFd navbar. Change this if your theme's navbar is taller. */
+  :root { --hctf-nav: 56px; }
+
+  body { overflow-x: hidden; margin: 0; }
+
   .hctf-hero {
+    box-sizing: border-box;
     position: relative;
     overflow: hidden;
-    margin: 3rem auto;
-    max-width: 820px;
-    padding: 5rem 1.5rem;
-    border-radius: 16px;
+    width: 100vw;
+    min-height: calc(100vh - var(--hctf-nav));
+    margin-left: calc(50% - 50vw);
+    margin-top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 1.5rem 12rem;
     text-align: center;
-    background: linear-gradient(180deg, #0b1d33 0%, #1c3f63 100%);
+    background: linear-gradient(180deg, #07162a 0%, #0f2a48 55%, #1c3f63 100%);
   }
   .hctf-hero canvas.hctf-snow {
     position: absolute;
@@ -15,26 +30,58 @@
     width: 100%;
     height: 100%;
     pointer-events: none;
+    z-index: 2;
   }
-  .hctf-hero .hctf-content { position: relative; }
+
+  .hctf-moon {
+    position: absolute;
+    top: 9%;
+    right: 12%;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: #f6f1d5;
+    box-shadow: 0 0 60px 20px rgba(246,241,213,.18);
+    z-index: 0;
+  }
+
+  .hctf-trees {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 220px;
+    z-index: 1;
+  }
+
+  .hctf-content { position: relative; z-index: 3; max-width: 640px; }
   .hctf-title {
-    margin: 0 0 2rem;
-    font-size: clamp(2.6rem, 7vw, 4.2rem);
+    margin: 0 0 2.25rem;
+    font-size: clamp(3rem, 9vw, 5.5rem);
     font-weight: 800;
+    line-height: 1;
+    letter-spacing: -.02em;
     color: #fff;
   }
-  .hctf-title span { color: #e63946; }
+  .hctf-title span { color: #2f8a5a; }
   .hctf-hero .btn { margin: .35rem; min-width: 11rem; border-radius: 999px; }
   .hctf-hero .btn-primary { background: #c1121f; border-color: #c1121f; }
   .hctf-hero .btn-primary:hover,
   .hctf-hero .btn-primary:focus { background: #e63946; border-color: #e63946; }
+
+  @media (max-width: 600px) {
+    .hctf-moon { width: 60px; height: 60px; right: 8%; }
+  }
   @media (prefers-reduced-motion: reduce) {
     .hctf-hero canvas.hctf-snow { display: none; }
   }
 </style>
 
 <div class="hctf-hero">
+  <div class="hctf-moon" aria-hidden="true"></div>
+  <svg class="hctf-trees" viewBox="0 0 1200 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
   <canvas class="hctf-snow" aria-hidden="true"></canvas>
+
   <div class="hctf-content">
     <h1 class="hctf-title">Holiday <span>CTF</span></h1>
     <a href="/login" class="btn btn-primary btn-lg">Login</a>
@@ -46,8 +93,35 @@
 (function () {
   var hero = document.querySelector('.hctf-hero');
   if (!hero) return;
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
+  /* Tree line: two layers of pine silhouettes on a snowbank */
+  var svg = hero.querySelector('.hctf-trees');
+  var NS = 'http://www.w3.org/2000/svg';
+  function pine(x, base, height, color) {
+    var w = height * 0.45, path = '';
+    for (var t = 0; t < 3; t++) {
+      var top = base - height + t * height * 0.22;
+      var bot = base - height * 0.15 - (2 - t) * height * 0.18;
+      var half = w * (0.55 + t * 0.22);
+      path += 'M' + x + ' ' + top + ' L' + (x - half) + ' ' + bot + ' L' + (x + half) + ' ' + bot + ' Z ';
+    }
+    path += 'M' + (x - 4) + ' ' + (base - height * 0.16) + ' h8 v' + (height * 0.16) + ' h-8 Z';
+    var p = document.createElementNS(NS, 'path');
+    p.setAttribute('d', path);
+    p.setAttribute('fill', color);
+    svg.appendChild(p);
+  }
+  var back = [40, 150, 260, 390, 520, 640, 770, 890, 1010, 1130];
+  var front = [90, 210, 330, 700, 830, 960, 1090];
+  back.forEach(function (x, i) { pine(x, 200, 110 + (i % 3) * 18, '#0d2238'); });
+  front.forEach(function (x, i) { pine(x, 210, 130 + (i % 2) * 25, '#081626'); });
+  var bank = document.createElementNS(NS, 'path');
+  bank.setAttribute('d', 'M0 200 Q300 175 600 195 T1200 190 V220 H0 Z');
+  bank.setAttribute('fill', '#e9f1f8');
+  svg.appendChild(bank);
+
+  /* Snowfall */
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var canvas = hero.querySelector('canvas.hctf-snow');
   var ctx = canvas.getContext('2d');
   var flakes = [];
