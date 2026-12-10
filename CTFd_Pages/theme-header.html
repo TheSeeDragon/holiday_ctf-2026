@@ -1,0 +1,234 @@
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;800&display=swap">
+
+<style id="theme-color">
+:root {--theme-color: #07162a;}
+.navbar{background-color: var(--theme-color) !important;}
+.jumbotron{background-color: var(--theme-color) !important;}
+</style>
+
+<style>
+@media (min-width: 1200px) {
+  .container {
+    max-width: 1400px !important;
+  }
+}
+</style>
+
+<style id="hctf-theme">
+/* ---------- Site-wide: Holiday CTF colors ---------- */
+:root {
+  --hctf-green: #2f8a5a;
+  --hctf-green-dark: #1b5e3b;
+  --hctf-red: #c1121f;
+  --hctf-red-light: #e63946;
+  --hctf-mono: 'JetBrainsMono Nerd Font Mono', 'JetBrainsMono NFM', 'JetBrainsMono Nerd Font', 'JetBrains Mono', ui-monospace, monospace;
+
+  --bs-primary: #c1121f;
+  --bs-primary-rgb: 193, 18, 31;
+  --bs-link-color: #1b5e3b;
+  --bs-link-color-rgb: 27, 94, 59;
+  --bs-link-hover-color: #2f8a5a;
+  --bs-link-hover-color-rgb: 47, 138, 90;
+}
+[data-bs-theme="dark"] {
+  --bs-link-color: #6fcf97;
+  --bs-link-color-rgb: 111, 207, 151;
+  --bs-link-hover-color: #9be3b8;
+  --bs-link-hover-color-rgb: 155, 227, 184;
+}
+
+.btn-primary {
+  background-color: var(--hctf-red);
+  border-color: var(--hctf-red);
+  color: #fff;
+}
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active {
+  background-color: var(--hctf-red-light) !important;
+  border-color: var(--hctf-red-light) !important;
+  color: #fff;
+}
+.btn-outline-primary {
+  color: var(--hctf-red);
+  border-color: var(--hctf-red);
+}
+.btn-outline-primary:hover,
+.btn-outline-primary:focus {
+  background-color: var(--hctf-red);
+  border-color: var(--hctf-red);
+  color: #fff;
+}
+
+/* ---------- Scoreboard only (the script adds .hctf-sb to <body>) ---------- */
+body.hctf-sb .jumbotron {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 2rem;
+  padding: 3.5rem 0 5.5rem;
+  background: linear-gradient(180deg, #07162a 0%, #0f2a48 60%, #1c3f63 100%) !important;
+}
+body.hctf-sb .jumbotron .container { position: relative; z-index: 3; }
+body.hctf-sb .jumbotron h1 {
+  margin: 0;
+  font-family: var(--hctf-mono);
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  font-weight: 800;
+  letter-spacing: -.02em;
+  color: #fff;
+}
+body.hctf-sb .jumbotron h1 span { color: var(--hctf-green); }
+body.hctf-sb .hctf-snow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+body.hctf-sb .hctf-trees {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  z-index: 1;
+}
+
+body.hctf-sb table.table thead td,
+body.hctf-sb table.table thead th {
+  font-family: var(--hctf-mono);
+  font-size: .8rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+body.hctf-sb table.table tbody th[scope="row"],
+body.hctf-sb table.table tbody tr > :first-child {
+  font-family: var(--hctf-mono);
+  font-weight: 800;
+}
+
+body.hctf-sb tr.hctf-p1 > * { background-color: rgba(255, 209, 102, .18); --bs-table-bg-state: rgba(255, 209, 102, .18); --bs-table-accent-bg: rgba(255, 209, 102, .18); }
+body.hctf-sb tr.hctf-p2 > * { background-color: rgba(192, 204, 216, .18); --bs-table-bg-state: rgba(192, 204, 216, .18); --bs-table-accent-bg: rgba(192, 204, 216, .18); }
+body.hctf-sb tr.hctf-p3 > * { background-color: rgba(205, 127, 50, .16); --bs-table-bg-state: rgba(205, 127, 50, .16); --bs-table-accent-bg: rgba(205, 127, 50, .16); }
+body.hctf-sb tr.hctf-p1 > :first-child { box-shadow: inset 4px 0 0 #ffd166; }
+body.hctf-sb tr.hctf-p2 > :first-child { box-shadow: inset 4px 0 0 #c0ccd8; }
+body.hctf-sb tr.hctf-p3 > :first-child { box-shadow: inset 4px 0 0 #cd7f32; }
+body.hctf-sb tr.hctf-p1 { font-weight: 700; }
+
+body.hctf-sb .hctf-medal { margin-right: .45rem; }
+body.hctf-sb tr.hctf-p1 .hctf-medal { color: #e0a800; }
+body.hctf-sb tr.hctf-p2 .hctf-medal { color: #9aa8b6; }
+body.hctf-sb tr.hctf-p3 .hctf-medal { color: #cd7f32; }
+
+@media (prefers-reduced-motion: reduce) {
+  body.hctf-sb .hctf-snow { display: none; }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  if (!/\/scoreboard\/?$/.test(window.location.pathname)) return;
+  document.body.classList.add('hctf-sb');
+
+  /* ---------- Banner: title, tree line and snow ---------- */
+  var jt = document.querySelector('.jumbotron');
+  if (jt) {
+    var h1 = jt.querySelector('h1');
+    if (h1) h1.innerHTML = 'Nice <span>List</span>';
+
+    var NS = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('class', 'hctf-trees');
+    svg.setAttribute('aria-hidden', 'true');
+    var canvas = document.createElement('canvas');
+    canvas.className = 'hctf-snow';
+    canvas.setAttribute('aria-hidden', 'true');
+    jt.insertBefore(svg, jt.firstChild);
+    jt.insertBefore(canvas, jt.firstChild);
+
+    var pine = function (x, base, height, color) {
+      var w = height * 0.45, d = '';
+      for (var t = 0; t < 3; t++) {
+        var top = base - height + t * height * 0.22;
+        var bot = base - height * 0.15 - (2 - t) * height * 0.18;
+        var half = w * (0.55 + t * 0.22);
+        d += 'M' + x + ' ' + top + ' L' + (x - half) + ' ' + bot + ' L' + (x + half) + ' ' + bot + ' Z ';
+      }
+      var tw = Math.max(2, height * 0.05);
+      d += 'M' + (x - tw) + ' ' + (base - height * 0.16) + ' h' + (2 * tw) + ' v' + (height * 0.16) + ' h' + (-2 * tw) + ' Z';
+      var p = document.createElementNS(NS, 'path');
+      p.setAttribute('d', d);
+      p.setAttribute('fill', color);
+      svg.appendChild(p);
+    };
+
+    var drawTrees = function () {
+      var W = jt.clientWidth, H = 70, x, seed = 7;
+      var rnd = function () { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+      while (svg.firstChild) svg.removeChild(svg.firstChild);
+      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+      svg.style.height = H + 'px';
+      for (x = 10; x < W + 40; x += 40 + rnd() * 30) pine(x, H - 10, H * (0.45 + rnd() * 0.2), '#0d2238');
+      for (x = 30; x < W + 40; x += 60 + rnd() * 50) pine(x, H - 5, H * (0.6 + rnd() * 0.25), '#081626');
+      var bank = document.createElementNS(NS, 'path');
+      bank.setAttribute('d', 'M0 ' + (H - 10) + ' Q' + W * 0.25 + ' ' + (H - 18) + ' ' + W * 0.5 + ' ' + (H - 11) +
+        ' T' + W + ' ' + (H - 12) + ' V' + H + ' H0 Z');
+      bank.setAttribute('fill', '#e9f1f8');
+      svg.appendChild(bank);
+    };
+
+    var animate = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    var ctx = canvas.getContext('2d'), flakes = [], w, h;
+    var newFlake = function (anywhere) {
+      return { x: Math.random() * w, y: anywhere ? Math.random() * h : -3,
+               r: Math.random() * 1.0 + 0.4, vy: Math.random() * 0.4 + 0.25, phase: Math.random() * Math.PI * 2 };
+    };
+    var sizeSnow = function () {
+      var dpr = window.devicePixelRatio || 1;
+      w = jt.clientWidth; h = jt.clientHeight;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var target = Math.round(w * h / 7000);
+      while (flakes.length < target) flakes.push(newFlake(true));
+      flakes.length = target;
+    };
+    var tick = function () {
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = 'rgba(255,255,255,0.8)';
+      for (var i = 0; i < flakes.length; i++) {
+        var f = flakes[i];
+        f.phase += 0.01; f.y += f.vy; f.x += Math.sin(f.phase) * 0.25;
+        if (f.y > h + 3) flakes[i] = f = newFlake(false);
+        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
+      }
+      requestAnimationFrame(tick);
+    };
+    var layout = function () { drawTrees(); if (animate) sizeSnow(); };
+    window.addEventListener('resize', layout);
+    layout();
+    if (animate) tick();
+  }
+
+  /* ---------- Top three: gold, silver, bronze ---------- */
+  var medals = function () {
+    var rows = document.querySelectorAll('table.table tbody tr');
+    for (var i = 0; i < rows.length; i++) {
+      var tr = rows[i];
+      if (tr.getAttribute('data-hctf')) continue;
+      tr.setAttribute('data-hctf', '1');
+      if (!tr.cells[0] || !tr.cells[1]) continue;
+      var place = parseInt(tr.cells[0].textContent.trim(), 10);
+      if (place >= 1 && place <= 3) {
+        tr.classList.add('hctf-p' + place);
+        var star = document.createElement('span');
+        star.className = 'hctf-medal';
+        star.setAttribute('aria-hidden', 'true');
+        star.textContent = '\u2605';
+        tr.cells[1].insertBefore(star, tr.cells[1].firstChild);
+      }
+    }
+  };
+  medals();
+  new MutationObserver(medals).observe(document.body, { childList: true, subtree: true });
+});
+</script>
